@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>元一未来 · YUANYI FUTURE</title>
+<meta name="description" content="元一未来 —— 我们做的产品与作品。">
+<style>
+  :root{
+    --ink:#1F3A32;
+    --ink-soft:#4A5F57;
+    --muted:#8A938E;
+    --line:#E3DED4;
+    --bg:#FAF8F4;
+    --card:#FFFFFF;
+    --accent:#E08A3C;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+
+  header{padding:88px 0 64px}
+  .brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .brand h1{font-size:44px;font-weight:800;letter-spacing:.04em}
+  .brand .en{font-size:13px;letter-spacing:.22em;color:var(--muted);font-weight:600}
+  .rule{width:56px;height:3px;background:var(--accent);margin:26px 0 26px;border-radius:2px}
+  .lede{font-size:19px;color:var(--ink-soft);max-width:620px}
+
+  section{padding:56px 0}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:32px}
+  .sec-head h2{font-size:15px;font-weight:700;letter-spacing:.18em;color:var(--muted)}
+  .sec-head .line{flex:1;height:1px;background:var(--line)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:26px 26px 22px;display:flex;flex-direction:column;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  a.card{text-decoration:none;color:inherit}
+  a.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(31,58,50,.08)}
+  .card .tag{
+    align-self:flex-start;font-size:11px;letter-spacing:.12em;font-weight:700;
+    color:#9A5A1E;background:#FBEDDC;border-radius:999px;padding:4px 12px;margin-bottom:16px;
+  }
+  .card h3{font-size:21px;font-weight:800;margin-bottom:10px}
+  .card p{font-size:14.5px;color:var(--ink-soft);flex:1}
+  .card .go{margin-top:18px;font-size:13.5px;font-weight:700;color:var(--accent)}
+  .card.ghost{
+    background:transparent;border-style:dashed;align-items:center;justify-content:center;
+    text-align:center;color:var(--muted);min-height:168px;
+  }
+  .card.ghost p{color:var(--muted);font-size:14px}
+
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:34px 0 60px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-size:13px;color:var(--muted)}
+
+  @media (max-width:640px){
+    header{padding:64px 0 40px}
+    .brand h1{font-size:34px}
+    .lede{font-size:16.5px}
+    section{padding:40px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>元一未来</h1>
+      <span class="en">YUANYI FUTURE</span>
+    </div>
+    <div class="rule"></div>
+    <p class="lede">我们做能被真正用起来的东西——不是演示，不是概念，是别人可以打开、可以用的产品。</p>
+  </header>
+
+  <section>
+    <div class="sec-head"><h2>产 品</h2><div class="line"></div></div>
+    <div class="grid">
+      <a class="card" href="https://bingjian.zhizaokids.com/" target="_blank" rel="noopener">
+        <span class="tag">已上线</span>
+        <h3>冰鉴 · 识人</h3>
+        <p>上传一张正脸照片，判断五行主型，生成一份可读的识人报告。</p>
+        <span class="go">打开 →</span>
+      </a>
+      <div class="card ghost">
+        <p>更多产品开发中</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 元一未来</span>
+    <span>yuanyifuture.com</span>
+  </footer>
+</div>
+
+</body>
+</html>
