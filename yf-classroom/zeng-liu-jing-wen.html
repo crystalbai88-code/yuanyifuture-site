@@ -1,0 +1,494 @@
+<style>
+.yfbar{box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:9px clamp(12px,4vw,54px);min-height:48px;background:#eef5ff;color:#102944;border-bottom:1px solid #bbd2ed;font:600 14px/1.4 system-ui,"PingFang SC",sans-serif}.yfbar a{color:#174d94;text-decoration:none}.yfbar .yf-brand{font-size:19px;font-weight:800;letter-spacing:-.8px;color:#102944}.yf-brand span{color:#2074d8;font-weight:500}.yfbar strong{border-left:1px solid #a9c5df;padding-left:13px}.yfbar .out{margin-left:auto;font-size:13px}.yfbar a:focus-visible{outline:2px solid #146ad1;outline-offset:3px}@media(max-width:490px){.yfbar{gap:7px}.yfbar strong{padding-left:7px}.yfbar .yf-brand{font-size:16px}.yfbar .out{font-size:12px}}
+</style><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赠刘景文</title>
+
+<style>
+  /* 单主题设计：一幅宣纸横卷。所有颜色显式绘制，不随宿主主题变。 */
+  :root{
+    --paper:#f2ecdb; --paper-deep:#e8dfc8;
+    --ink:#33322c; --ink-soft:#6f6c60; --ink-faint:#a39f8f;
+    --lotus-green:#5f7052; --wither:#8a6b4d;
+    --chrysan:#c98a2e; --frost:#dfe7ec;
+    --orange:#d9822b; --tangerine:#7a8c3f;
+    --seal:#a4402f;
+  }
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%}
+  body{
+    background:
+      radial-gradient(1200px 700px at 30% 20%, rgba(255,255,255,.45), transparent 60%),
+      radial-gradient(900px 600px at 80% 85%, var(--paper-deep), transparent 70%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC",serif;
+    overflow:hidden;
+  }
+  .kai{font-family:"Kaiti SC","STKaiti","KaiTi","Noto Serif SC",serif}
+
+  .stage{position:relative;width:100%;height:100%;max-width:1100px;margin:0 auto}
+
+  /* ---------- 场景通用 ---------- */
+  .scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.4s ease}
+  body[data-scene="1"] .sc1, body[data-scene="2"] .sc2,
+  body[data-scene="3"] .sc3, body[data-scene="4"] .sc4,
+  body[data-scene="end"] .scE {opacity:1;visibility:visible}
+
+  svg.art{position:absolute;inset:0;width:100%;height:100%}
+
+  /* 竖排诗句：右侧，逐字显现 */
+  .verse{position:absolute;top:9%;right:7%;writing-mode:vertical-rl;
+    font-size:clamp(30px,5.2vmin,52px);letter-spacing:.34em;color:var(--ink)}
+  .verse span{opacity:0;transform:translateY(10px);transition:opacity .8s ease,transform .8s ease}
+  .on .verse span{opacity:1;transform:none}
+  .verse .punct{color:var(--ink-faint)}
+
+  /* 白话释义：底部一行 */
+  .gloss{position:absolute;left:50%;bottom:8.5%;transform:translate(-50%,8px);
+    font-size:clamp(14px,2vmin,17px);color:var(--ink-soft);letter-spacing:.12em;
+    opacity:0;transition:opacity 1s ease 2.2s,transform 1s ease 2.2s;white-space:nowrap}
+  .on .gloss{opacity:1;transform:translate(-50%,0)}
+
+  /* 幕间冷暖：前冷后暖的一层薄色 */
+  .tint{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 2s ease}
+  .sc2 .tint{background:linear-gradient(180deg,rgba(170,190,205,.16),transparent 55%)}
+  .sc4 .tint{background:radial-gradient(700px 500px at 60% 45%, rgba(217,130,43,.14), transparent 70%)}
+  .on .tint{opacity:1}
+
+  /* ---------- 幕1 荷尽 ---------- */
+  .rain line{stroke:#9aa4a8;stroke-width:1.1;opacity:.55;animation:rainfall 1.15s linear infinite}
+  @keyframes rainfall{from{transform:translateY(-14vh)}to{transform:translateY(96vh)}}
+  .lush{transition:opacity 2.4s ease 2.2s}
+  .withered{opacity:0;transition:opacity 2.6s ease 3s}
+  .sc1.on .lush{opacity:0}
+  .sc1.on .withered{opacity:1}
+  .ripple{stroke:var(--ink-faint);fill:none;opacity:.5}
+
+  /* ---------- 幕2 菊残傲霜 ---------- */
+  .frostdot{fill:#fff;opacity:0;animation:frostfall 5.2s linear infinite}
+  @keyframes frostfall{0%{transform:translateY(-6vh);opacity:0}12%{opacity:.85}90%{opacity:.5}100%{transform:translateY(70vh);opacity:0}}
+  .petal{fill:var(--chrysan);opacity:.9;animation:petalfall 6s ease-in infinite}
+  @keyframes petalfall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-9vh,52vh) rotate(-220deg);opacity:0}}
+  .stem-sway{transform-origin:bottom center;animation:sway 3.4s ease-in-out infinite alternate}
+  @keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
+
+  /* ---------- 幕3 亭中相语 ---------- */
+  .sc3 .hill{opacity:.35}
+  .sc3 .figure{opacity:0;transition:opacity 1.6s ease 1s}
+  .sc3.on .figure{opacity:1}
+
+  /* ---------- 幕4 橙黄橘绿 ---------- */
+  .fruit{opacity:0;transform:scale(.2);transform-origin:center;transition:opacity .7s ease,transform .9s cubic-bezier(.2,1.5,.4,1)}
+  .sc4.on .f1{opacity:1;transform:scale(1);transition-delay:1.6s}
+  .sc4.on .f2{opacity:1;transform:scale(1);transition-delay:2.1s}
+  .sc4.on .f3{opacity:1;transform:scale(1);transition-delay:2.6s}
+  .sc4.on .f4{opacity:1;transform:scale(1);transition-delay:3.1s}
+  .sc4.on .f5{opacity:1;transform:scale(1);transition-delay:3.6s}
+  .branch-in{transform:translateX(16%);transition:transform 2s ease}
+  .sc4.on .branch-in{transform:none}
+
+  /* ---------- 尾幕 全诗 ---------- */
+  .scE{display:flex;align-items:center;justify-content:center}
+  .full{display:flex;flex-direction:row-reverse;gap:clamp(18px,4vmin,44px);align-items:flex-start}
+  .full .col{writing-mode:vertical-rl;font-size:clamp(24px,4vmin,40px);letter-spacing:.3em;color:var(--ink)}
+  .full .meta{writing-mode:vertical-rl;font-size:clamp(14px,2vmin,18px);color:var(--ink-soft);letter-spacing:.28em;margin-top:8px}
+  .full .col,.full .meta{opacity:0;transform:translateY(12px);transition:opacity 1.2s ease,transform 1.2s ease}
+  .scE.on .col,.scE.on .meta{opacity:1;transform:none}
+  .seal{width:clamp(34px,4.6vmin,46px);height:clamp(34px,4.6vmin,46px);background:var(--seal);color:#f6efe2;
+    border-radius:6px;display:flex;align-items:center;justify-content:center;flex-direction:column;
+    font-size:clamp(11px,1.5vmin,14px);line-height:1.25;letter-spacing:0;align-self:flex-end;
+    opacity:0;transition:opacity 1s ease 2s}
+  .scE.on .seal{opacity:1}
+  .takeaway{position:absolute;bottom:7.5%;left:50%;transform:translateX(-50%);
+    font-size:clamp(13px,1.9vmin,16px);color:var(--ink-soft);letter-spacing:.1em;text-align:center;
+    opacity:0;transition:opacity 1.4s ease 2.6s;white-space:nowrap}
+  .scE.on .takeaway{opacity:1}
+
+  /* ---------- 控制条 ---------- */
+  .hud{position:absolute;left:24px;bottom:20px;display:flex;align-items:center;gap:14px;z-index:9}
+  .dots{display:flex;gap:9px}
+  .dot{width:9px;height:9px;border-radius:50%;background:transparent;border:1.5px solid var(--ink-faint);
+    cursor:pointer;padding:0;transition:background .3s}
+  .dot.cur{background:var(--ink-soft);border-color:var(--ink-soft)}
+  .dot:focus-visible,.btn:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+  .btn{border:1px solid var(--ink-faint);background:rgba(255,255,255,.35);color:var(--ink-soft);
+    border-radius:6px;padding:4px 12px;font:inherit;font-size:13px;letter-spacing:.15em;cursor:pointer}
+  .btn:hover{color:var(--ink);border-color:var(--ink-soft)}
+  .headmark{position:absolute;top:22px;left:26px;color:var(--ink-soft);font-size:14px;letter-spacing:.35em;
+    writing-mode:vertical-rl;opacity:.85}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}
+    .verse span,.gloss,.tint,.figure,.fruit,.withered,.full .col,.full .meta,.seal,.takeaway{opacity:1!important;transform:none!important}
+    .lush{opacity:0!important}
+  }
+</style><link rel="stylesheet" href="yuanyi.css"><style>
+:root{--paper:var(--yf-surface);--paper-deep:#cddfff;--ink:var(--yf-ink);--ink-soft:var(--yf-muted);--ink-faint:#526984;--seal:var(--yf-blue)}
+.season,.slot,a.poem{border-color:var(--yf-line)}.poem .go{color:var(--yf-blue)}
+a.poem{background:var(--yf-surface)}a.poem:hover{border-color:var(--yf-bright)}
+.btn{border-color:var(--yf-line);background:var(--yf-surface);color:var(--yf-ink)}
+.btn:is(:hover,:focus-visible),.dot.cur{background:var(--yf-blue);color:white;border-color:var(--yf-blue)}
+a.poem:active,.btn:active{box-shadow:inset 0 0 0 2px var(--yf-ring)}
+</style>
+
+<div class="stage">
+  <div class="headmark kai">日积月累 · 赠刘景文</div>
+
+  <!-- ═════ 幕一：荷尽已无擎雨盖 ═════ -->
+  <section class="scene sc1">
+    <svg class="art" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <!-- 水面 -->
+      <path class="ripple" d="M60 500 q60 -8 120 0 t120 0 t120 0 t120 0 t120 0 t120 0" stroke-width="1.4"/>
+      <path class="ripple" d="M140 535 q70 -7 140 0 t140 0 t140 0 t140 0" stroke-width="1.1" opacity=".35"/>
+      <!-- 盛荷（开场即枯去，示意"已无"） -->
+      <g class="lush">
+        <g stroke="var(--lotus-green)" fill="none" stroke-width="7" stroke-linecap="round">
+          <path d="M300 500 C296 430 300 380 316 330"/>
+          <path d="M545 505 C548 425 540 370 520 320"/>
+          <path d="M730 498 C734 440 728 400 712 360"/>
+        </g>
+        <g fill="var(--lotus-green)">
+          <ellipse cx="318" cy="316" rx="98" ry="34" opacity=".92"/>
+          <ellipse cx="516" cy="304" rx="112" ry="38"/>
+          <ellipse cx="712" cy="348" rx="86" ry="30" opacity=".85"/>
+        </g>
+        <g stroke="#4a5a40" stroke-width="1.6" opacity=".6">
+          <path d="M318 292 v46 M270 306 l96 18 M366 306 l-96 18" fill="none"/>
+          <path d="M516 278 v50 M462 294 l108 20 M570 294 l-108 20" fill="none"/>
+        </g>
+      </g>
+      <!-- 枯荷 -->
+      <g class="withered">
+        <g stroke="var(--wither)" fill="none" stroke-width="6" stroke-linecap="round">
+          <path d="M300 500 C300 448 306 416 300 388 C296 372 286 362 272 356"/>
+          <path d="M545 505 C548 450 542 410 526 384 C518 370 506 364 494 362"/>
+          <path d="M730 498 C733 452 726 424 710 404"/>
+        </g>
+        <g fill="var(--wither)" opacity=".88">
+          <path d="M272 356 c-40 4 -66 20 -74 34 c26 10 60 6 84 -8 c8 -10 4 -22 -10 -26 z"/>
+          <path d="M494 362 c-44 2 -74 16 -84 32 c30 12 68 8 94 -8 c8 -10 4 -20 -10 -24 z"/>
+          <path d="M710 404 c-34 2 -56 14 -64 26 c22 10 52 6 72 -6 c6 -8 2 -18 -8 -20 z"/>
+        </g>
+      </g>
+      <!-- 雨 -->
+      <g class="rain">
+        <line x1="120" y1="0" x2="112" y2="34" style="animation-delay:0s"/>
+        <line x1="240" y1="0" x2="232" y2="34" style="animation-delay:.35s"/>
+        <line x1="360" y1="0" x2="352" y2="34" style="animation-delay:.7s"/>
+        <line x1="470" y1="0" x2="462" y2="34" style="animation-delay:.15s"/>
+        <line x1="580" y1="0" x2="572" y2="34" style="animation-delay:.55s"/>
+        <line x1="690" y1="0" x2="682" y2="34" style="animation-delay:.9s"/>
+        <line x1="800" y1="0" x2="792" y2="34" style="animation-delay:.25s"/>
+        <line x1="900 " y1="0" x2="892" y2="34" style="animation-delay:.65s"/>
+      </g>
+    </svg>
+    <div class="tint"></div>
+    <div class="verse kai" data-line="荷尽已无擎雨盖，"></div>
+    <div class="gloss">荷花谢了，连那撑雨的「小伞」荷叶，也枯得撑不起来了。</div>
+  </section>
+
+  <!-- ═════ 幕二：菊残犹有傲霜枝 ═════ -->
+  <section class="scene sc2">
+    <svg class="art" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M40 520 q120 -14 240 -4 t240 2 t240 -2 t200 4" stroke="var(--ink-faint)" fill="none" stroke-width="1.6" opacity=".6"/>
+      <!-- 傲立的菊枝 -->
+      <g class="stem-sway">
+        <g stroke="var(--ink)" fill="none" stroke-width="5" stroke-linecap="round">
+          <path d="M430 520 C428 440 436 380 430 320 C428 296 432 276 440 262"/>
+          <path d="M430 430 C400 410 382 392 374 372"/>
+          <path d="M432 366 C458 352 472 338 478 320"/>
+        </g>
+        <!-- 残菊：疏瓣 -->
+        <g fill="var(--chrysan)">
+          <ellipse cx="442" cy="252" rx="7" ry="17" transform="rotate(-12 442 252)"/>
+          <ellipse cx="454" cy="258" rx="7" ry="16" transform="rotate(38 454 258)"/>
+          <ellipse cx="430" cy="256" rx="7" ry="16" transform="rotate(-52 430 256)"/>
+          <ellipse cx="446" cy="268" rx="6" ry="13" transform="rotate(160 446 268)"/>
+        </g>
+        <circle cx="442" cy="260" r="5" fill="#8a5a1c"/>
+        <g fill="var(--chrysan)" opacity=".8">
+          <ellipse cx="374" cy="366" rx="5" ry="11" transform="rotate(-30 374 366)"/>
+          <ellipse cx="384" cy="370" rx="5" ry="10" transform="rotate(40 384 370)"/>
+        </g>
+      </g>
+      <!-- 另一株更瘦的 -->
+      <g class="stem-sway" style="animation-delay:.8s">
+        <path d="M600 520 C604 460 596 410 604 366 C608 344 604 330 596 318" stroke="var(--ink-soft)" fill="none" stroke-width="4" stroke-linecap="round"/>
+        <g fill="var(--chrysan)" opacity=".75">
+          <ellipse cx="594" cy="310" rx="6" ry="13" transform="rotate(-18 594 310)"/>
+          <ellipse cx="604" cy="312" rx="6" ry="12" transform="rotate(52 604 312)"/>
+        </g>
+      </g>
+      <!-- 飘落的残瓣 -->
+      <g>
+        <ellipse class="petal" cx="470" cy="270" rx="6" ry="12" style="animation-delay:.6s"/>
+        <ellipse class="petal" cx="440" cy="250" rx="5" ry="11" style="animation-delay:2.8s"/>
+        <ellipse class="petal" cx="610" cy="320" rx="5" ry="10" style="animation-delay:4.2s"/>
+      </g>
+      <!-- 霜 -->
+      <g>
+        <circle class="frostdot" cx="180" cy="60" r="2.4" style="animation-delay:0s"/>
+        <circle class="frostdot" cx="300" cy="30" r="2" style="animation-delay:1.3s"/>
+        <circle class="frostdot" cx="520" cy="50" r="2.6" style="animation-delay:2.2s"/>
+        <circle class="frostdot" cx="700" cy="24" r="2" style="animation-delay:.7s"/>
+        <circle class="frostdot" cx="820" cy="70" r="2.4" style="animation-delay:3s"/>
+        <circle class="frostdot" cx="90"  cy="40" r="2" style="animation-delay:3.8s"/>
+        <circle class="frostdot" cx="620" cy="80" r="2.2" style="animation-delay:4.4s"/>
+      </g>
+      <!-- 地上薄霜 -->
+      <g fill="var(--frost)" opacity=".8">
+        <ellipse cx="300" cy="524" rx="60" ry="5"/>
+        <ellipse cx="530" cy="528" rx="80" ry="6"/>
+        <ellipse cx="740" cy="522" rx="52" ry="5"/>
+      </g>
+    </svg>
+    <div class="tint"></div>
+    <div class="verse kai" data-line="菊残犹有傲霜枝。"></div>
+    <div class="gloss">菊花也谢了，可枝条仍在寒霜里挺得笔直——一点不服输。</div>
+  </section>
+
+  <!-- ═════ 幕三：一年好景君须记 ═════ -->
+  <section class="scene sc3">
+    <svg class="art" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <!-- 远山 -->
+      <g class="hill" fill="var(--ink-faint)">
+        <path d="M0 400 Q140 300 300 380 L300 640 L0 640 Z" opacity=".5"/>
+        <path d="M180 420 Q330 330 480 410 L480 640 L180 640 Z" opacity=".35"/>
+      </g>
+      <!-- 亭 -->
+      <g stroke="var(--ink)" fill="none" stroke-width="6" stroke-linecap="round">
+        <path d="M560 300 L840 300"/>
+        <path d="M540 302 Q700 236 860 302" stroke-width="8"/>
+        <path d="M700 246 L700 232"/>
+        <line x1="590" y1="302" x2="590" y2="470"/>
+        <line x1="810" y1="302" x2="810" y2="470"/>
+        <path d="M560 472 L842 472" stroke-width="5"/>
+        <path d="M576 420 L826 420" stroke-width="3" opacity=".7"/>
+      </g>
+      <!-- 亭中二人（苏轼与刘景文对坐） -->
+      <g class="figure" fill="var(--ink)">
+        <circle cx="660" cy="392" r="12"/>
+        <path d="M640 470 C640 430 648 410 660 406 C674 410 680 432 680 470 Z"/>
+        <circle cx="746" cy="394" r="11"/>
+        <path d="M728 470 C728 434 734 412 746 408 C758 412 764 436 764 470 Z"/>
+        <path d="M676 428 Q702 418 728 430" stroke="var(--ink)" stroke-width="3" fill="none" opacity=".65"/>
+      </g>
+      <!-- 水边地面 -->
+      <path d="M80 520 q200 -12 420 -4 t420 4" stroke="var(--ink-faint)" fill="none" stroke-width="1.6" opacity=".6"/>
+    </svg>
+    <div class="tint"></div>
+    <div class="verse kai" data-line="一年好景君须记，"></div>
+    <div class="gloss">苏轼对老朋友刘景文说：一年里最好的风景，你可要记住呀——</div>
+  </section>
+
+  <!-- ═════ 幕四：最是橙黄橘绿时 ═════ -->
+  <section class="scene sc4">
+    <svg class="art" viewBox="0 0 1000 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="branch-in">
+      <g transform="translate(-190,55)">
+        <!-- 果枝从画面右缘外伸入，铺向画面中部 -->
+        <g stroke="#6b4a2e" fill="none" stroke-linecap="round">
+          <path d="M1220 170 C980 185 800 240 620 330" stroke-width="13"/>
+          <path d="M810 236 C770 280 750 320 744 360" stroke-width="7"/>
+          <path d="M700 292 C670 330 656 366 652 400" stroke-width="6"/>
+          <path d="M940 205 C912 258 900 300 896 340" stroke-width="7"/>
+          <path d="M1060 186 C1044 232 1038 268 1038 300" stroke-width="8"/>
+        </g>
+        <!-- 叶 -->
+        <g fill="#5c6e3f" opacity=".9">
+          <ellipse cx="756" cy="270" rx="34" ry="13" transform="rotate(24 756 270)"/>
+          <ellipse cx="668" cy="318" rx="30" ry="12" transform="rotate(30 668 318)"/>
+          <ellipse cx="912" cy="240" rx="32" ry="12" transform="rotate(14 912 240)"/>
+          <ellipse cx="626" cy="352" rx="28" ry="11" transform="rotate(38 626 352)"/>
+          <ellipse cx="836" cy="292" rx="26" ry="10" transform="rotate(48 836 292)"/>
+          <ellipse cx="1044" cy="238" rx="30" ry="12" transform="rotate(20 1044 238)"/>
+        </g>
+        <!-- 橙黄（成熟橙子） -->
+        <g class="fruit f1"><circle cx="744" cy="374" r="31" fill="var(--orange)"/><circle cx="736" cy="364" r="8" fill="#f0aa5a" opacity=".7"/></g>
+        <g class="fruit f2"><circle cx="896" cy="354" r="28" fill="var(--orange)"/><circle cx="888" cy="346" r="7" fill="#f0aa5a" opacity=".7"/></g>
+        <g class="fruit f3"><circle cx="1038" cy="314" r="26" fill="#e0912f"/><circle cx="1031" cy="307" r="7" fill="#f4b264" opacity=".7"/></g>
+        <!-- 橘绿（还青着的橘子） -->
+        <g class="fruit f4"><circle cx="652" cy="414" r="24" fill="var(--tangerine)"/><circle cx="645" cy="406" r="6" fill="#9cae5c" opacity=".8"/></g>
+        <g class="fruit f5"><circle cx="700" cy="442" r="20" fill="#88994b"/><circle cx="694" cy="436" r="5" fill="#aabb6c" opacity=".8"/></g>
+      </g>
+      </g>
+      <path d="M60 540 q220 -10 440 -2 t440 2" stroke="var(--ink-faint)" fill="none" stroke-width="1.6" opacity=".55"/>
+    </svg>
+    <div class="tint"></div>
+    <div class="verse kai" data-line="最是橙黄橘绿时。"></div>
+    <div class="gloss">就是橙子金黄、橘子还青绿的现在呀！果子熟了，这才是收获的时节。</div>
+  </section>
+
+  <!-- ═════ 尾幕：全诗 ═════ -->
+  <section class="scene scE">
+    <div class="full kai">
+      <div class="meta" style="transition-delay:.2s">〔宋〕苏轼 · 赠刘景文</div>
+      <div class="col" style="transition-delay:.5s">荷尽已无擎雨盖，</div>
+      <div class="col" style="transition-delay:.9s">菊残犹有傲霜枝。</div>
+      <div class="col" style="transition-delay:1.3s">一年好景君须记，</div>
+      <div class="col" style="transition-delay:1.7s">最是橙黄橘绿时。</div>
+      <div class="seal kai"><span>东坡</span></div>
+    </div>
+    <div class="takeaway">荷枯了、菊谢了，看似萧条的秋末，恰恰藏着果实累累——人也一样，成熟的时候，正是最好的时候。</div>
+  </section>
+
+  <div class="hud">
+    <button class="btn" id="playBtn">⏸ 暂停</button>
+    <button class="btn" id="replayBtn">↻ 重播</button>
+    <button class="btn" id="musicBtn" title="古筝配乐">🔈 配乐</button>
+    <div class="dots" id="dots" role="tablist" aria-label="幕"></div>
+  </div>
+</div>
+
+<script>
+  // 诗句逐字化
+  document.querySelectorAll('.verse').forEach((v) => {
+    const line = v.dataset.line
+    v.innerHTML = [...line].map((ch, i) =>
+      `<span class="${/[，。]/.test(ch) ? 'punct' : ''}" style="transition-delay:${0.5 + i * 0.38}s">${ch}</span>`).join('')
+  })
+
+  const SCENES = [
+    { id: '1', dur: 9500 }, { id: '2', dur: 9500 }, { id: '3', dur: 9000 }, { id: '4', dur: 10000 }, { id: 'end', dur: 0 },
+  ]
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  let cur = -1, timer = null, playing = true
+
+  const secEl = (id) => document.querySelector(id === 'end' ? '.scE' : `.sc${id}`)
+  const dotsBox = document.getElementById('dots')
+  SCENES.forEach((s, i) => {
+    const d = document.createElement('button')
+    d.className = 'dot'; d.title = s.id === 'end' ? '全诗' : `第${'一二三四'[i]}句`
+    d.onclick = () => { go(i); pause(false) }
+    dotsBox.append(d)
+  })
+
+  function go(i) {
+    if (cur >= 0) secEl(SCENES[cur].id).classList.remove('on')
+    cur = i
+    const s = SCENES[cur]
+    document.body.dataset.scene = s.id
+    Music.setMood(s.id)
+    // 强制 reflow 让逐字 transition 每次重播都生效
+    const el = secEl(s.id)
+    void el.offsetWidth
+    el.classList.add('on')
+    ;[...dotsBox.children].forEach((d, j) => d.classList.toggle('cur', j === cur))
+    clearTimeout(timer)
+    if (playing && s.dur && cur < SCENES.length - 1) {
+      timer = setTimeout(() => go(cur + 1), reduced ? 4000 : s.dur)
+    }
+  }
+
+  /* ═════ 古筝配乐：Karplus-Strong 拨弦合成（无采样、无版权、无外链） ═════
+     D 宫五声（D E F# A B）。前两幕低回下行（荷尽菊残），后两幕转宫音上行（橙黄橘绿）——
+     音乐的冷暖跟着诗意走。默认关闭，点 🔈 开（浏览器要求用户手势后才能出声）。 */
+  const Music = (() => {
+    let ctx = null, master = null, wet = null, cache = {}, timer = null, on = false
+    let mood = 'cold', idx = 0
+
+    const N = { D3:146.83, E3:164.81, Fs3:185.00, A3:220.00, B3:246.94,
+                D4:293.66, E4:329.63, Fs4:369.99, A4:440.00, B4:493.88, D5:587.33 }
+    // 乐句：null=空拍（留白是古琴曲的呼吸）
+    const PHRASE = {
+      cold: ['B3','A3',null,'Fs3','E3',null,'D3','E3','Fs3',null,'A3',null,'Fs3','E3',null,null],
+      mid:  ['D4','B3',null,'A3','B3','D4',null,'A3',null,'B3','D4','E4',null,null],
+      warm: ['D4','E4','Fs4',null,'A4','B4','A4',null,'Fs4','A4','D5',null,'B4','A4','Fs4','D4',null,null],
+    }
+    const STEP = { cold: 0.95, mid: 0.85, warm: 0.72 }   // 秒/拍：后面渐快渐亮
+
+    function pluck(freq) {
+      const key = freq.toFixed(1)
+      if (cache[key]) return cache[key]
+      const sr = ctx.sampleRate, dur = 2.8, len = Math.floor(sr * dur)
+      const buf = ctx.createBuffer(1, len, sr), out = buf.getChannelData(0)
+      const period = Math.round(sr / freq), ring = new Float32Array(period)
+      for (let i = 0; i < period; i++) ring[i] = (Math.random() * 2 - 1) * 0.85
+      let prev = 0
+      for (let i = 0; i < len; i++) {
+        const j = i % period
+        const cur = ring[j]
+        // 平均+衰减 = 弦的能量耗散；0.9965 让低音余韵更长
+        ring[j] = (cur + prev) * 0.5 * 0.9965
+        prev = cur
+        out[i] = cur * Math.min(1, i / 40)   // 去爆音
+      }
+      cache[key] = buf
+      return buf
+    }
+
+    function reverbIR() {
+      const sr = ctx.sampleRate, dur = 2.2, len = sr * dur
+      const buf = ctx.createBuffer(2, len, sr)
+      for (let c = 0; c < 2; c++) {
+        const ch = buf.getChannelData(c)
+        for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.4)
+      }
+      return buf
+    }
+
+    function note(name, t, gain) {
+      if (!name) return
+      const src = ctx.createBufferSource()
+      src.buffer = pluck(N[name])
+      const g = ctx.createGain()
+      g.gain.value = gain * (0.85 + Math.random() * 0.3)
+      src.connect(g); g.connect(master); g.connect(wet)
+      src.start(t + Math.random() * 0.03)   // 微小的时间抖动=人手
+    }
+
+    let nextT = 0
+    function tick() {
+      if (!on) return
+      const ahead = ctx.currentTime + 0.6
+      while (nextT < ahead) {
+        const ph = PHRASE[mood]
+        const n = ph[idx % ph.length]
+        note(n, nextT, 0.55)
+        // 每句开头补一个低八度根音，像左手托弦
+        if (idx % ph.length === 0) note(mood === 'warm' ? 'D3' : 'D3', nextT, 0.3)
+        nextT += STEP[mood] * (0.92 + Math.random() * 0.16)
+        idx++
+      }
+    }
+
+    return {
+      toggle() {
+        if (!ctx) {
+          ctx = new (window.AudioContext || window.webkitAudioContext)()
+          master = ctx.createGain(); master.gain.value = 0.22; master.connect(ctx.destination)
+          const conv = ctx.createConvolver(); conv.buffer = reverbIR()
+          wet = ctx.createGain(); wet.gain.value = 0.4; wet.connect(conv); conv.connect(master)
+        }
+        on = !on
+        if (on) { ctx.resume(); nextT = ctx.currentTime + 0.1; idx = 0; clearInterval(timer); timer = setInterval(tick, 200); tick() }
+        else { clearInterval(timer) }
+        return on
+      },
+      setMood(sceneId) {
+        const m = sceneId === '1' || sceneId === '2' ? 'cold' : sceneId === '3' ? 'mid' : 'warm'
+        if (m !== mood) { mood = m; idx = 0 }
+      },
+    }
+  })()
+
+  const musicBtn = document.getElementById('musicBtn')
+  musicBtn.onclick = () => { musicBtn.textContent = Music.toggle() ? '🔊 配乐' : '🔈 配乐' }
+
+  const playBtn = document.getElementById('playBtn')
+  function pause(toggle = true) {
+    if (toggle) playing = !playing
+    playBtn.textContent = playing ? '⏸ 暂停' : '▶ 播放'
+    clearTimeout(timer)
+    if (playing && cur < SCENES.length - 1) {
+      timer = setTimeout(() => go(cur + 1), SCENES[cur]?.dur || 8000)
+    }
+  }
+  playBtn.onclick = () => pause(true)
+  document.getElementById('replayBtn').onclick = () => { playing = true; playBtn.textContent = '⏸ 暂停'; go(0) }
+
+  go(0)
+</script>
+
+<a style="position:fixed;top:8px;left:9px;z-index:1000;background:#eff6ff;color:#153f75;padding:5px 11px;border-radius:20px;font:13px system-ui;text-decoration:none" href="poetry.html">← 古诗词动画册</a>

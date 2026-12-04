@@ -1,0 +1,77 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>古诗词动画册</title>
+
+<style>
+  /* 与各首动画同一宣纸世界（单主题，显式画底） */
+  :root{
+    --paper:#f2ecdb; --paper-deep:#e8dfc8; --ink:#33322c; --ink-soft:#6f6c60;
+    --ink-faint:#a39f8f; --seal:#a4402f; --orange:#d9822b;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{min-height:100vh;
+    background:
+      radial-gradient(1100px 600px at 25% 15%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(900px 600px at 85% 90%, var(--paper-deep), transparent 70%),
+      var(--paper);
+    color:var(--ink);font-family:"Noto Serif SC","Songti SC",serif;
+    padding:clamp(28px,6vmin,72px) clamp(20px,6vw,80px)}
+  .kai{font-family:"Kaiti SC","STKaiti","KaiTi","Noto Serif SC",serif}
+
+  header{display:flex;align-items:flex-start;gap:clamp(20px,4vw,48px);margin-bottom:clamp(30px,6vmin,64px)}
+  .booktitle{writing-mode:vertical-rl;font-size:clamp(34px,6vmin,58px);letter-spacing:.4em;line-height:1.35}
+  .seal{width:clamp(38px,5vmin,50px);height:clamp(38px,5vmin,50px);background:var(--seal);color:#f6efe2;
+    border-radius:6px;display:flex;align-items:center;justify-content:center;
+    font-size:clamp(12px,1.6vmin,15px);letter-spacing:0;margin-top:6px}
+  .intro{max-width:30em;color:var(--ink-soft);font-size:clamp(14px,1.9vmin,16px);line-height:2;letter-spacing:.06em;align-self:flex-end}
+
+  .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(16px,3vmin,28px);max-width:1100px}
+  a.poem{display:block;text-decoration:none;color:inherit;background:rgba(255,255,255,.42);
+    border:1px solid rgba(120,110,90,.28);border-radius:10px;padding:22px 22px 18px;
+    transition:transform .25s ease,box-shadow .25s ease}
+  a.poem:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(90,80,60,.14)}
+  a.poem:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
+  .poem .season{display:inline-block;font-size:11px;letter-spacing:.3em;color:var(--seal);
+    border:1px solid rgba(164,64,47,.4);border-radius:3px;padding:2px 8px 2px 10px;margin-bottom:12px}
+  .poem h2{font-size:clamp(22px,3vmin,27px);letter-spacing:.14em;margin-bottom:4px}
+  .poem .by{font-size:13px;color:var(--ink-soft);letter-spacing:.15em;margin-bottom:12px}
+  .poem .first{font-size:15px;color:var(--ink-soft);letter-spacing:.1em}
+  .poem .go{margin-top:14px;font-size:12px;color:var(--orange);letter-spacing:.25em}
+
+  .slot{border:1px dashed rgba(120,110,90,.4);border-radius:10px;padding:22px;display:flex;
+    align-items:center;justify-content:center;min-height:150px;color:var(--ink-faint);
+    font-size:14px;letter-spacing:.2em;text-align:center;line-height:2}
+  footer{margin-top:clamp(36px,7vmin,72px);color:var(--ink-faint);font-size:12px;letter-spacing:.2em}
+</style>
+
+<style>
+.yfbar{box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:9px clamp(12px,4vw,54px);min-height:48px;background:#eef5ff;color:#102944;border-bottom:1px solid #bbd2ed;font:600 14px/1.4 system-ui,"PingFang SC",sans-serif}.yfbar a{color:#174d94;text-decoration:none}.yfbar .yf-brand{font-size:19px;font-weight:800;letter-spacing:-.8px;color:#102944}.yf-brand span{color:#2074d8;font-weight:500}.yfbar strong{border-left:1px solid #a9c5df;padding-left:13px}.yfbar .out{margin-left:auto;font-size:13px}.yfbar a:focus-visible{outline:2px solid #146ad1;outline-offset:3px}@media(max-width:490px){.yfbar{gap:7px}.yfbar strong{padding-left:7px}.yfbar .yf-brand{font-size:16px}.yfbar .out{font-size:12px}}
+</style><link rel="stylesheet" href="yuanyi.css"><style>
+:root{--paper:var(--yf-surface);--paper-deep:#cddfff;--ink:var(--yf-ink);--ink-soft:var(--yf-muted);--ink-faint:#526984;--seal:var(--yf-blue)}
+.season,.slot,a.poem{border-color:var(--yf-line)}.poem .go{color:var(--yf-blue)}
+a.poem{background:var(--yf-surface)}a.poem:hover{border-color:var(--yf-bright)}
+.btn{border-color:var(--yf-line);background:var(--yf-surface);color:var(--yf-ink)}
+.btn:is(:hover,:focus-visible),.dot.cur{background:var(--yf-blue);color:white;border-color:var(--yf-blue)}
+a.poem:active,.btn:active{box-shadow:inset 0 0 0 2px var(--yf-ring)}
+</style><div class="yfbar"><a class="yf-brand" href="../yuanyifuture-learning.html">Yuanyi<span>Future</span></a><a class="yf-back" href="../learning-tools.html">工具目录</a><strong>古诗词动画册</strong></div><header>
+  <div>
+    <div class="booktitle kai">古诗词<br>动画册</div>
+    <div class="seal kai">诗</div>
+  </div>
+  <p class="intro">一首诗，一幅会动的画。<br>
+  写意留白，逐句浮现，白话相伴——<br>
+  让孩子先看见诗里的世界，再记住诗里的字。</p>
+</header>
+
+<main class="shelf">
+  <a class="poem" href="zeng-liu-jing-wen.html">
+    <span class="season kai">秋末</span>
+    <h2 class="kai">赠刘景文</h2>
+    <div class="by">〔宋〕苏轼</div>
+    <div class="first kai">荷尽已无擎雨盖，菊残犹有傲霜枝。</div>
+    <div class="go">看动画 →</div>
+  </a>
+  <div class="slot kai">下一首，正在路上<br>·</div>
+</main>
+
+<footer>写意其形 · 留白其境 · 白话其意</footer>
