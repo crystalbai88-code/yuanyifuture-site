@@ -220,7 +220,7 @@ const BLIND = GATES.map(g=>g.blind);
 const KEY='venture_route_v1';
 let DB=null;
 function freshDB(){return {v:3,member:{active:false,until:''},aiCredits:0,projects:[],currentPid:'',mentorQs:[],aiChats:{},applications:[],bindCode:'',seed:true};}
-function load(){try{const raw=localStorage.getItem(KEY);if(!raw){DB=demoDB();save();}else{DB=JSON.parse(raw)||demoDB();if(!DB.projects||!DB.projects.length)DB=demoDB();}}catch(e){DB=demoDB();}checkExpire();}
+function load(){try{const raw=localStorage.getItem(KEY);if(!raw){DB=demoDB();save();}else{DB=JSON.parse(raw)||demoDB();if(!DB.projects||!DB.projects.length)DB=demoDB();if(DB.isDemo&&(!DB.v||DB.v<4))DB=demoDB();}}catch(e){DB=demoDB();}checkExpire();}
 function save(){localStorage.setItem(KEY,JSON.stringify(DB));}
 function checkExpire(){if(DB.member.active&&DB.member.until&&DB.member.until<todayKey()){DB.member.active=false;}}
 function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -792,7 +792,7 @@ function demoDB(){
  demoE:{work:'绿植排班表 ＋ 假期认领表',income:'¥86',users:'5 个班 · 0 盆蔫枯',quote:'德育处点名表扬，发了流动红旗。',deliver:'按喜水/耐旱分栏，月度存活率公示'},
  demoI:{work:'定制手账样品 3 册 ＋ 三档价目卡',income:'¥155',users:'6 本成交 · 一半来自回头客介绍',quote:'「贵不要紧，就是要跟我有关。」',deliver:'15/25/40 三档，预约提前两周'}
  };
- return {v:3,seed:true,isDemo:true,member:{active:true,until:'2027-11-30'},aiCredits:260,bindCode:'DEMO88',currentPid:'demoA',projects:[A,B,C,D,E,F,G,H,I,J].map(function(p){return RESULTS[p.id]?Object.assign({result:RESULTS[p.id]},p):p}),
+ return {v:4,seed:true,isDemo:true,member:{active:true,until:'2027-11-30'},aiCredits:260,bindCode:'DEMO88',currentPid:'demoA',projects:[A,B,C,D,E,F,G,H,I,J].map(function(p){return RESULTS[p.id]?Object.assign({result:RESULTS[p.id]},p):p}),
  mentorQs:[
  {id:'mq1',kind:'mentor',pid:'demoB',proj:'错题复习清单',q1:'我在做错题复习清单，已经用表格做出按出现次数排序的清单',q2:'找了两位同学试用了一周',q3:'清单发给他们还是不看，怎么让他们真的用起来',day:'2026-12-03',at:'2026-12-03',reply:'清单再准，入口不对也白搭。别指望他们主动来，把它变成每天放学的固定动作：每天只有一次、只发当天的10道，发之前先说一句「这是你自己错的」。先试一周，看有多少人会照着看。',replyAt:'2026-12-04'},
  {id:'mq2',kind:'mentor',pid:'demoA',proj:'口算拍照批改小助手',q1:'口算批改已经订阅了2个班',q2:'已经连续交付11天，家长反馈不错',q3:'有家长担心拍照泄题，我该怎么回应',day:'2026-12-05',at:'2026-12-05',reply:'泄题的担心来自「照片会被存下来」。把承诺写进交付说明：照片批完即删、群里只发统计不发原卷。再请班主任帮你背书一句，比你自己解释十遍都管用。',replyAt:'2026-12-06'},
