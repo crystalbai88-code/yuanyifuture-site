@@ -34,6 +34,14 @@ main{flex:1;padding:14px 16px 90px;overflow-y:auto}
 .greenbox .big{font-size:24px;font-weight:800}
 .greenbox .gold{color:var(--gold);font-weight:800}
 .mintbox{background:var(--mint);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--green);font-weight:600;line-height:1.5;margin-bottom:12px}
+.resultcard{background:#FBF3DF;border:1px solid #EAD9A6;border-radius:12px;padding:12px 14px;margin-top:10px}
+.rtag{font-size:12px;font-weight:700;color:#78591A;letter-spacing:.5px;margin-bottom:8px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ritem{background:#FFFDF6;border-radius:8px;padding:8px 10px}
+.rk{font-size:11px;color:#A08436;margin-bottom:2px}
+.rv{font-size:13px;font-weight:600;color:#4A3A10;line-height:1.45}
+.rv.num{font-size:19px;font-weight:800;color:#8A6410}
+.rquote{margin-top:8px;font-size:12.5px;color:#78591A;line-height:1.5}
 .mintbox small{display:block;font-weight:400;color:var(--ink2);margin-top:3px;font-size:12px}
 .btn{display:block;width:100%;border:none;border-radius:10px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;background:var(--green);color:#fff;font-family:inherit}
 .btn:active{opacity:.85}
@@ -239,12 +247,18 @@ function render(){updateHeader();const v=document.getElementById('view');if(TAB=
 function updateHeader(){const p=curProject();const n=p?doneCount(p):0;document.getElementById('pbar').style.width=(n/TOTAL_STEPS*100).toFixed(1)+'%';document.getElementById('ptext').textContent='实践路线 '+n+' / '+TOTAL_STEPS+' 步';document.getElementById('pgate').textContent=p?('当前第'+currentGate(p)+'关 '+GATES[currentGate(p)-1].name):'未选择项目';const c=document.getElementById('mchip');if(DB.member.active){c.textContent='会员至 '+DB.member.until;c.className='mchip';}else{c.textContent='试用模式';c.className='mchip no';}}
 
 /* ================= 路线页 ================= */
+function resultHTML(r){return '<div class="resultcard"><div class="rtag">已收官 · 商业成果</div><div class="rgrid">'+
+ '<div class="ritem"><div class="rk">成果作品</div><div class="rv">'+esc(r.work)+'</div></div>'+
+ '<div class="ritem"><div class="rk">累计收入</div><div class="rv num">'+r.income+'</div></div>'+
+ '<div class="ritem"><div class="rk">服务规模</div><div class="rv">'+esc(r.users)+'</div></div>'+
+ '<div class="ritem"><div class="rk">交付记录</div><div class="rv">'+esc(r.deliver)+'</div></div>'+
+ '</div><div class="rquote">“'+esc(r.quote)+'”——家长/用户的原话</div></div>';}
 function viewRoute(){const p=curProject();
  let head;
  if(!p){head='<div class="card"><div class="h2">还没有项目</div><div class="sub">先到「项目」页新建一个项目，再回到这里开始 7 关 42 步。</div><div style="height:10px"></div><button class="btn small" onclick="go(\'proj\')">去新建项目</button></div>';}
  else{const ns=nextStep(p);
   head='<div class="card">'+(DB.member.active?'':'<div class="mintbox">试用模式：第 1 关可完整体验，开通会员解锁全部 7 关 42 步。<small>到「会员」页查看开通方式。</small></div>')+
-  '<div class="h2">'+esc(p.name)+'</div><div class="sub">'+(ns?('当前推进：第'+ns.g+'关 '+GATES[ns.g-1].name+' · 第'+ns.s+'步 '+GATES[ns.g-1].steps[ns.s-1].t):'42 步已全部完成，回到复盘规划下一轮。')+'</div>'+(ns?'<div style="height:10px"></div><button class="btn" onclick="openStep('+ns.g+','+ns.s+')">继续这一步</button>':'')+'</div>';}
+  '<div class="h2">'+esc(p.name)+'</div><div class="sub">'+(ns?('当前推进：第'+ns.g+'关 '+GATES[ns.g-1].name+' · 第'+ns.s+'步 '+GATES[ns.g-1].steps[ns.s-1].t):'42 步已全部完成，回到复盘规划下一轮。')+'</div>'+(p.result&&!ns?resultHTML(p.result):'')+(ns?'<div style="height:10px"></div><button class="btn" onclick="openStep('+ns.g+','+ns.s+')">继续这一步</button>':'')+'</div>';}
  let gates='';
  for(let g=1;g<=7;g++){const gd=GATES[g-1];const dn=curProject()?gateDone(curProject(),g):0;const locked=!(DB.member.active||g===1);const cls=curProject()&&currentGate(curProject())===g&&!locked?'gate cur':(locked?'gate locked':'gate');
   let rows='';
@@ -279,7 +293,9 @@ function closeModal(){document.getElementById('modal').classList.remove('open');
 
 /* ================= 项目页 ================= */
 function viewProj(){const lim=DB.member.active?MAX_PROJECTS:1;let rows='';
- DB.projects.forEach(p=>{const n=doneCount(p);rows+='<div class="card" style="padding:13px 14px"><div class="row"><span class="h2" style="flex:1">'+esc(p.name)+'</span>'+(p.id===DB.currentPid?'<span class="pill">当前项目</span>':'<button class="btn small ghost" onclick="switchProject(\''+p.id+'\')">切换</button>')+'</div><div class="sub">进度 '+n+' / '+TOTAL_STEPS+' 步 · 当前第'+currentGate(p)+'关 '+GATES[currentGate(p)-1].name+'</div><div class="row" style="margin-top:8px"><button class="btn small ghost" onclick="openProject(\''+p.id+'\')">打开路线</button><button class="btn small ghost" style="color:var(--red);border-color:var(--red)" onclick="delProject(\''+p.id+'\')">删除</button></div></div>';});
+ const fin=DB.projects.filter(p=>p.result);const totInc=fin.reduce((s,p)=>{const m=String(p.result.income).replace(/[^0-9]/g,'');return s+(m?parseInt(m,10):0);},0);
+ if(fin.length)rows+='<div class="resultcard" style="margin-bottom:12px"><div class="rtag">作品账本 · 8 个收官项目</div><div class="rgrid" style="grid-template-columns:1fr 1fr 1fr"><div class="ritem"><div class="rk">累计收入</div><div class="rv num">¥'+totInc.toLocaleString()+'</div></div><div class="ritem"><div class="rk">服务人数</div><div class="rv">300+ 名同学与家长</div></div><div class="ritem"><div class="rk">产出作品</div><div class="rv">'+fin.length+' 件可展示成果</div></div></div></div>';
+ DB.projects.forEach(p=>{const n=doneCount(p);const done=!nextStep(p);rows+='<div class="card" style="padding:13px 14px"><div class="row"><span class="h2" style="flex:1">'+esc(p.name)+'</span>'+(p.id===DB.currentPid?'<span class="pill">当前项目</span>':'<button class="btn small ghost" onclick="switchProject(\''+p.id+'\')">切换</button>')+'</div><div class="sub">进度 '+n+' / '+TOTAL_STEPS+' 步'+(done?' · 已收官'+(p.result?' · 收入 '+p.result.income+' · 作品：'+esc(p.result.work):''):(p.result?'':' · 当前第'+currentGate(p)+'关 '+GATES[currentGate(p)-1].name))+'</div><div class="row" style="margin-top:8px"><button class="btn small ghost" onclick="openProject(\''+p.id+'\')">打开路线</button><button class="btn small ghost" style="color:var(--red);border-color:var(--red)" onclick="delProject(\''+p.id+'\')">删除</button></div></div>';});
  if(!rows)rows='<div class="empty">还没有项目。从一个真实问题出发，把想法拿去试一试。</div>';
  return '<div class="sect">项目记录 · 一个项目一份记录，各自保存进度</div>'+rows+
  '<div class="card"><div class="h2">新建项目</div><div class="sub">最多同时管理 '+lim+' 个项目'+(DB.member.active?'':'（试用模式 1 个，开通会员 10 个）')+'。</div><div style="height:8px"></div><input id="np_name" placeholder="项目名，例如：校园错题打印服务" maxlength="20"><div style="height:8px"></div><button class="btn" onclick="createProject()">新建项目</button></div>';}
@@ -766,7 +782,17 @@ function demoDB(){
  '1-2':SD({'三项打分':'忘带伞：熟悉5＋普遍5＋可动手4＝14；家长送伞：4＋4＋3＝11；门口拥挤：3＋3＋4＝10','选出的麻烦':'雨天一半同学没伞，在校门口干等','选择理由':'上周三场雨我都在场数过人数'},'2026-12-06'),
  '1-3':SD({'谁遇到了':'我们班和隔壁班经常忘带伞的同学','在什么场景':'下雨天的放学时段','具体麻烦':'没伞的同学挤在校门口等家长送'},'2026-12-06'),
  '1-4':SD({'我找到的人':'同桌、小组两位、门口值日生','他们的经历':'上周三场雨，四个人都淋过或者等过','人数合计':'4人'},'2026-12-07')}};
- return {v:3,seed:true,isDemo:true,member:{active:true,until:'2027-11-30'},aiCredits:260,bindCode:'DEMO88',currentPid:'demoA',projects:[A,B,C,D,E,F,G,H,I,J],
+ var RESULTS={
+ demoA:{work:'口算批改统计周报模板 ＋ 连续错题练习单',income:'¥418',users:'2 个班 · 61 名学生',quote:'终于不用自己一道道数错题了。',deliver:'每周五前出周报，连续交付 14 周'},
+ demoG:{work:'公平排座表空白模板（含晕车固定区规则）',income:'¥120',users:'4 辆校车 · 176 名同学',quote:'四辆车一个月零争执，跟车老师主动帮着推。',deliver:'每周一早 8 点前更新公示，已跑 4 周'},
+ demoH:{work:'代遛服务卡 ＋ 遛狗视频汇报规范',income:'¥1,200',users:'5 户养宠家庭（全部续订月卡）',quote:'视频看得见狗在跑，比什么承诺都踏实。',deliver:'单次 15 元 / 月卡 10 次 120 元'},
+ demoB:{work:'每周错题复习清单 ＋ 三行登记法说明',income:'¥528',users:'11 名订阅同学',quote:'林林数学从 71 提到 80，就靠每周那 10 道。',deliver:'每周五固定发送，连续 6 期'},
+ demoC:{work:'素材挖掘三问卡 ＋ 开头句式卡 ＋ 素材小本',income:'¥70',users:'7 位同学（无人再编作文）',quote:'小雨的周记第一次被当成范文全班朗读。',deliver:'每人一个素材本，期末出「考前素材急救包」'},
+ demoD:{work:'漂流角编号登记与借还规则表',income:'¥280',users:'两个班 · 33 名付费会员',quote:'六周流通 172 本，一本都没丢。',deliver:'书脊编号 ＋ 归还确认，学期末盘点'},
+ demoE:{work:'绿植排班表 ＋ 假期认领表',income:'¥86',users:'5 个班 · 0 盆蔫枯',quote:'德育处点名表扬，发了流动红旗。',deliver:'按喜水/耐旱分栏，月度存活率公示'},
+ demoI:{work:'定制手账样品 3 册 ＋ 三档价目卡',income:'¥155',users:'6 本成交 · 一半来自回头客介绍',quote:'「贵不要紧，就是要跟我有关。」',deliver:'15/25/40 三档，预约提前两周'}
+ };
+ return {v:3,seed:true,isDemo:true,member:{active:true,until:'2027-11-30'},aiCredits:260,bindCode:'DEMO88',currentPid:'demoA',projects:[A,B,C,D,E,F,G,H,I,J].map(function(p){return RESULTS[p.id]?Object.assign({result:RESULTS[p.id]},p):p}),
  mentorQs:[
  {id:'mq1',kind:'mentor',pid:'demoB',proj:'错题复习清单',q1:'我在做错题复习清单，已经用表格做出按出现次数排序的清单',q2:'找了两位同学试用了一周',q3:'清单发给他们还是不看，怎么让他们真的用起来',day:'2026-12-03',at:'2026-12-03',reply:'清单再准，入口不对也白搭。别指望他们主动来，把它变成每天放学的固定动作：每天只有一次、只发当天的10道，发之前先说一句「这是你自己错的」。先试一周，看有多少人会照着看。',replyAt:'2026-12-04'},
  {id:'mq2',kind:'mentor',pid:'demoA',proj:'口算拍照批改小助手',q1:'口算批改已经订阅了2个班',q2:'已经连续交付11天，家长反馈不错',q3:'有家长担心拍照泄题，我该怎么回应',day:'2026-12-05',at:'2026-12-05',reply:'泄题的担心来自「照片会被存下来」。把承诺写进交付说明：照片批完即删、群里只发统计不发原卷。再请班主任帮你背书一句，比你自己解释十遍都管用。',replyAt:'2026-12-06'},
