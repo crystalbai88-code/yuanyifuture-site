@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="元一未来 · 创业实战局：7 关 42 步，让孩子把身边的小麻烦做成真正有人用的作品。">
+<meta name="theme-color" content="#14452F">
+<title>创业实战局 · 线上少年创业营</title>
+<style>
+:root{
+  --bg:#F7F4EC; --card:#FFFFFF; --ink:#1F2A24; --ink2:#5C665F;
+  --green:#14452F; --green2:#1E5C3D; --mint:#E2EEE6; --mint2:#D3E4D9;
+  --gold:#E8B94A; --line:#E4DFD4; --red:#B44A3A;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#DDD9CF;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:var(--ink)}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);display:flex;flex-direction:column;box-shadow:0 0 30px rgba(0,0,0,.12);position:relative}
+/* header */
+header{background:var(--bg);padding:18px 18px 10px;border-bottom:1px solid var(--line)}
+.brandrow{display:flex;align-items:center;gap:10px}
+.brandbadge{background:var(--green);color:#fff;font-size:13px;font-weight:700;padding:6px 12px;border-radius:4px 10px 4px 10px;letter-spacing:1px}
+.brandsub{font-size:15px;font-weight:700;color:var(--ink)}
+.mchip{margin-left:auto;font-size:11px;padding:4px 10px;border-radius:20px;background:var(--mint);color:var(--green);font-weight:700}
+.mchip.no{background:#EFE9DC;color:var(--ink2)}
+.progressbar{height:6px;background:#E8E3D6;border-radius:4px;margin-top:12px;overflow:hidden}
+.progressbar i{display:block;height:100%;background:var(--gold);border-radius:4px;transition:width .3s}
+.progresstext{font-size:11px;color:var(--ink2);margin-top:5px;display:flex;justify-content:space-between}
+main{flex:1;padding:14px 16px 90px;overflow-y:auto}
+/* generic */
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(31,42,36,.06)}
+.sect{font-size:12px;font-weight:700;color:var(--green);background:var(--mint);display:inline-block;padding:4px 10px;border-radius:4px;margin-bottom:10px}
+.h1{font-size:22px;font-weight:800;line-height:1.3}
+.h2{font-size:17px;font-weight:800}
+.sub{font-size:12.5px;color:var(--ink2);line-height:1.5;margin-top:4px}
+.greenbox{background:var(--green);color:#fff;border-radius:12px;padding:16px;margin-bottom:12px}
+.greenbox .big{font-size:24px;font-weight:800}
+.greenbox .gold{color:var(--gold);font-weight:800}
+.mintbox{background:var(--mint);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--green);font-weight:600;line-height:1.5;margin-bottom:12px}
+.mintbox small{display:block;font-weight:400;color:var(--ink2);margin-top:3px;font-size:12px}
+.btn{display:block;width:100%;border:none;border-radius:10px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;background:var(--green);color:#fff;font-family:inherit}
+.btn:active{opacity:.85}
+.btn.gold{background:var(--gold);color:#5B3B00}
+.btn.ghost{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+.btn.small{width:auto;padding:8px 14px;font-size:13px;border-radius:8px}
+.btn:disabled{background:#C9C4B8;color:#fff;cursor:not-allowed}
+input,textarea,select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink);outline:none}
+input:focus,textarea:focus{border-color:var(--green2)}
+textarea{resize:vertical;min-height:60px;line-height:1.5}
+label.f{display:block;font-size:12.5px;font-weight:700;color:var(--ink);margin:10px 0 5px}
+.row{display:flex;gap:8px;align-items:center}
+.pill{font-size:11px;padding:3px 9px;border-radius:20px;font-weight:700;background:var(--mint);color:var(--green)}
+.pill.gray{background:#EFEAE0;color:var(--ink2)}
+.pill.gold{background:#FBF0D3;color:#8A6A10}
+/* gate list */
+.gate{background:#fff;border-radius:14px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 3px rgba(31,42,36,.06)}
+.gatehead{display:flex;align-items:center;gap:12px;padding:14px 14px;cursor:pointer}
+.gnum{font-size:13px;font-weight:800;color:var(--gold);background:var(--green);min-width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:0 0 34px}
+.gate.cur .gnum{background:var(--gold);color:#5B3B00}
+.gate.locked .gnum{background:#D8D3C6;color:#fff}
+.gname{font-size:15px;font-weight:800}
+.gdesc{font-size:11.5px;color:var(--ink2);margin-top:2px}
+.gstat{margin-left:auto;font-size:11px;font-weight:700;color:var(--green)}
+.gatebody{border-top:1px dashed var(--line);padding:6px 12px 12px}
+.steprow{display:flex;align-items:center;gap:10px;padding:11px 6px;border-bottom:1px dashed #EFEAE0;cursor:pointer}
+.steprow:last-child{border-bottom:none}
+.snum{font-size:11px;font-weight:800;min-width:22px;height:22px;border-radius:50%;background:var(--mint);color:var(--green);display:flex;align-items:center;justify-content:center;flex:0 0 22px}
+.steprow.done .snum{background:var(--green);color:#fff}
+.steprow.locked{opacity:.45;cursor:default}
+.stitle{font-size:14px;font-weight:700}
+.ssub{font-size:11px;color:var(--ink2);margin-top:1px}
+.smark{margin-left:auto;font-size:12px;font-weight:700;color:var(--green)}
+.smark.lock{color:#B9B3A4;font-size:11px}
+/* step modal */
+#modal{position:fixed;inset:0;background:rgba(20,30,25,.55);z-index:50;display:none;align-items:flex-end;justify-content:center}
+#modal.open{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:480px;max-height:92vh;border-radius:18px 18px 0 0;overflow-y:auto;padding:18px 18px 30px}
+.sheethead{display:flex;align-items:flex-start;gap:10px;margin-bottom:6px}
+.xbtn{margin-left:auto;font-size:20px;color:var(--ink2);background:none;border:none;cursor:pointer;padding:2px 6px}
+.guidecard{background:#fff;border-radius:12px;padding:13px 14px;margin-bottom:8px;display:flex;gap:11px}
+.gn{font-size:12px;font-weight:800;min-width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--green);display:flex;align-items:center;justify-content:center;flex:0 0 26px}
+.gt{font-size:14px;font-weight:800}
+.gd{font-size:12px;color:var(--ink2);line-height:1.55;margin-top:2px}
+.tplbox{background:var(--mint2);border-radius:12px;padding:14px;margin:10px 0 4px}
+.tpltitle{font-size:13px;font-weight:800;color:var(--green);margin-bottom:8px}
+.tplbox label.f{color:var(--green)}
+/* mentor */
+.qcard{background:#fff;border-radius:12px;padding:13px;margin-bottom:10px;box-shadow:0 1px 3px rgba(31,42,36,.05)}
+.qmeta{font-size:11px;color:var(--ink2);margin-top:6px}
+.replybox{background:var(--mint);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--green);margin-top:8px;line-height:1.5}
+.replybox b{display:block;font-size:11px;margin-bottom:3px}
+.chat{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.bub{max-width:86%;padding:10px 13px;border-radius:14px;font-size:13.5px;line-height:1.55;white-space:pre-wrap}
+.bub.q{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:4px}
+.bub.a{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.creditrow{display:flex;gap:8px;margin-bottom:10px}
+.creditpack{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer}
+.creditpack.hot{background:var(--green);border-color:var(--green);color:#fff}
+.creditpack .n{font-size:16px;font-weight:800}
+.creditpack.hot .n{color:var(--gold)}
+.creditpack .p{font-size:20px;font-weight:800;color:var(--green);margin-top:4px}
+.creditpack.hot .p{color:var(--gold)}
+/* tabbar */
+nav#tabbar{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 0 max(6px,env(safe-area-inset-bottom));z-index:40}
+nav#tabbar button{flex:1;background:none;border:none;font-size:11px;font-weight:700;color:var(--ink2);cursor:pointer;padding:6px 0;font-family:inherit}
+nav#tabbar button .ti{display:block;font-size:17px;font-weight:800;height:22px;line-height:22px}
+nav#tabbar button.on{color:var(--green)}
+/* toast */
+#toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%);background:rgba(31,42,36,.92);color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;z-index:99;display:none;max-width:80%;text-align:center}
+.empty{color:var(--ink2);font-size:13px;text-align:center;padding:26px 0}
+.evid{border-left:3px solid var(--gold);padding:6px 10px;background:#fff;margin-bottom:8px;border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.5}
+.evid b{font-size:12px;color:var(--green)}
+.evid .em{color:var(--ink2);font-size:11px}
+.kv{display:flex;font-size:13px;padding:7px 0;border-bottom:1px dashed #EFEAE0}
+.kv:last-child{border-bottom:none}
+.kv .k{color:var(--ink2);flex:0 0 92px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brandrow">
+      <span class="brandbadge">创业实战局</span>
+      <span class="brandsub">线上少年创业营</span>
+      <span class="mchip" id="mchip">试用模式</span>
+    </div>
+    <div class="progressbar"><i id="pbar" style="width:0%"></i></div>
+    <div class="progresstext"><span id="ptext">实践路线 0 / 42 步</span><span id="pgate"></span></div>
+  </header>
+  <main id="view"></main>
+  <nav id="tabbar">
+    <button data-tab="route" class="on"><span class="ti">路</span>实践路线</button>
+    <button data-tab="proj"><span class="ti">项</span>项目</button>
+    <button data-tab="mentor"><span class="ti">师</span>导师</button>
+    <button data-tab="parent"><span class="ti">家</span>家长</button>
+    <button data-tab="member"><span class="ti">会</span>会员</button>
+  </nav>
+  <div id="modal"><div class="sheet" id="sheet"></div></div>
+  <div id="toast"></div>
+</div>
+<script>
+'use strict';
+/* ================= 配置 ================= */
+const AI_ENDPOINT = '';        // 留空使用本地演示回复；填入接口地址后提问会请求真实 AI
+const ADMIN_CODE = '2026';     // 管理端口令，可在代码里修改
+const MAX_PROJECTS = 10;
+const FREE_MENTOR_PER_DAY = 2;
+const PACKS = [{n:100,p:2},{n:300,p:5},{n:500,p:9}];
+
+/* ================= 7关42步课程数据 ================= */
+const GATES = [
+{name:'发现真问题',desc:'观察生活，找到值得解决的麻烦',blind:'最容易自嗨：把“我觉得麻烦”当成“大家都麻烦”。没有别人的麻烦，就还不是问题。',steps:[
+ {t:'连续记录三个麻烦',talk:'创业不从点子开始，从麻烦开始。先别想卖什么，先看生活里哪些事让人皱眉。',act:'连续三天留意生活里让你皱眉、耽误事的小麻烦，每天记一条真实发生的。',f:['麻烦一','麻烦二','麻烦三']},
+ {t:'打分选出最想解决的一个',talk:'好问题等于你熟悉，加上别人也有，加上你能动手。三个条件缺一个都难做。',act:'给三个麻烦按熟悉度、普遍性、可动手各打1到5分，总分最高的先做。',f:['三项打分','选出的麻烦','选择理由']},
+ {t:'写清问题场景',talk:'场景越具体，问题越真实。“大家都不方便”不是场景，“我奶奶每次去医院排队两小时”才是。',act:'用谁、在哪、什么时候、遇到什么麻烦这四个要素，把问题写成一段话。',f:['谁遇到了','在什么场景','具体麻烦']},
+ {t:'找到遇到同样麻烦的人',talk:'一个人遇到可能是偶然，一群人遇到才是真问题。',act:'身边至少找到3位有同样麻烦的人，记下他们是谁、各自怎么遇到的。',f:['我找到的人','他们的经历','人数合计']},
+ {t:'收集一次真实证据',talk:'把“我觉得”变成“我看到”。证据可以是一张照片、一段对话记录。',act:'拍照、截图或记录一次真实发生的麻烦瞬间，附上时间和地点。',f:['我看到的证据','证据来源','补充说明']},
+ {t:'完成问题卡',talk:'一句话讲清：谁在什么场景下遇到了什么麻烦。讲不清，说明还没想清。',act:'合并前五步的记录，写成一张问题卡，读给一位家人听。',f:['我的问题卡（一句话）','我最想先解决它的原因']}
+]},
+{name:'用户访谈',desc:'问真实的人，听他们的实际需要',blind:'别问“你会不会买”，没人能答对未来的自己。只问过去真实发生过的行为。',steps:[
+ {t:'列出访谈对象',talk:'访谈对象要真的遇到过这个麻烦，越具体越好。',act:'从问题卡出发，列出3到5位值得问的人，写清为什么选他们。',f:['访谈对象名单','选择他们的原因']},
+ {t:'准备访谈提纲',talk:'问过去的行为，不问假设。比如“上次遇到是什么时候、当时怎么处理的”。',act:'写5个开放问题，避免是非题和引导性问题。',f:['我准备的5个问题']},
+ {t:'完成第一次访谈',talk:'第一次访谈的重点是听，不是推销。忍住，别急着介绍你的想法。',act:'当面或语音聊10分钟，重点记录对方的原话。',f:['访谈对象','我听到的原话','我的记录']},
+ {t:'再访谈并对比',talk:'两个人说法一致的部分，才更可信；不一致的部分藏着信息。',act:'再访谈至少2位，对比答案，圈出重复出现的说法。',f:['第二位要点','第三位要点','相同的说法']},
+ {t:'提炼共同痛点',talk:'痛点要用被访者的原话，不是你的书面总结。',act:'把重复出现的麻烦写成一句共同痛点，并记下让你意外的发现。',f:['共同痛点（原话）','意外发现']},
+ {t:'写访谈结论卡',talk:'结论要回答：这个麻烦值得解决吗？值得我来解决吗？',act:'汇总访谈发现，更新或确认你的问题卡。',f:['我的访谈结论','对问题卡的新认识']}
+]},
+{name:'价值主张',desc:'说清帮谁，以及为什么值得用',blind:'帮所有人等于谁都没帮。把目标用户写窄，方案才能做深。',steps:[
+ {t:'说清你帮谁',talk:'目标用户越具体，后面的每一步越好做。',act:'把目标用户写成一段具体画像：年龄、场景、遇到什么麻烦。',f:['目标用户画像','他们的典型场景']},
+ {t:'说清帮他什么',talk:'价值等于用户用了之后，生活里少了什么麻烦、多了什么好处。',act:'用一句白话写清你能带来的具体改变。',f:['帮他解决的核心问题','带来的具体改变']},
+ {t:'说清为什么是你',talk:'凭什么用你的，不用别人的？这一步决定你有没有竞争力。',act:'列出你比别人多出来的资源、能力或不同的做法。',f:['我的独特优势','为什么值得用']},
+ {t:'写一句价值主张',talk:'好的价值主张一句话说清三件事：帮谁、解决什么、凭什么。',act:'用“我帮（谁）用（什么办法）解决（什么问题）”的句式写出来。',f:['我的价值主张']},
+ {t:'做反面检验',talk:'用户现在是怎么凑合的，那个凑合方案才是你真正的对手。',act:'找出用户当前的替代方案，写清你比它好在哪、差在哪。',f:['不用会怎样','现有替代品','我的差别']},
+ {t:'定稿价值主张卡',talk:'写出来不算数，讲给用户听、听懂了才算数。',act:'把价值主张念给一位目标用户听，记录他的真实反应。',f:['定稿的价值主张','讲给用户后的反馈']}
+]},
+{name:'MVP打样',desc:'做出能被试用、评价的第一版',blind:'MVP的目的是学习，不是完美。第一版做得越漂亮，越舍不得改。',steps:[
+ {t:'列出最小功能',talk:'第一版只做一件事，把一件事做好就有价值。',act:'写下第一版必须有的唯一核心功能，只能写一个。',f:['第一版必须有的核心功能']},
+ {t:'砍掉以后再做的',talk:'砍功能比加功能更难，也更重要。',act:'列出所有想做的功能，把不是核心的全部挪到“以后再说”。',f:['我砍掉了什么','为什么可以晚点做']},
+ {t:'动手做出第一版',talk:'能被试用就算数，好不好看是其次。一张表格、一页纸都可以是MVP。',act:'用手边能找到的工具把第一版做出来。',f:['我做了什么','用了什么工具','花了多长时间']},
+ {t:'请一位用户试用',talk:'你在旁边看，别教他。他卡住的地方就是产品的问题。',act:'请一位目标用户实际用一遍，只观察不打断，记录他卡住的地方。',f:['试用的人','他做了什么','卡在哪里']},
+ {t:'收集试用反馈',talk:'反馈要记原话，转述会失真。',act:'试用后问三个问题：哪里好用、哪里别扭、还缺什么。',f:['他觉得好的','他觉得别扭的','他还希望有']},
+ {t:'第一版总结',talk:'这一步回答：我验证了什么、推翻了什么。',act:'写下这版验证了什么、推翻了什么、下一版要改什么。',f:['验证了什么','推翻了什么','下一版要改的']}
+]},
+{name:'成本定价',desc:'算投入、定价格，考虑交付边界',blind:'最大的隐藏成本是你的时间。不计时间，很容易定出一个亏本价。',steps:[
+ {t:'算清投入',talk:'成本不只是钱，还有你的时间。时间按你愿意接受的单价折算。',act:'列出做一版需要的材料、工具和时间。',f:['材料与工具','时间投入','其他花费']},
+ {t:'算出单次成本',talk:'先知道做一次要花多少，再谈卖多少。',act:'把所有投入折算成一次交付的总成本，写清计算过程。',f:['单次成本合计','计算过程']},
+ {t:'定一个价格',talk:'价格等于成本加合理利润，同时要用户觉得值。',act:'给出你的定价和定价理由。',f:['我的定价','定价理由']},
+ {t:'想清交付边界',talk:'说清不做什么，比说清做什么更能避免纠纷。',act:'写下交付清单和明确不包含的内容、交付时间。',f:['我交付什么','我不交付什么','交付时间']},
+ {t:'检验价格接受度',talk:'价格定没定对，问目标用户才知道。注意：嘴上说贵不一定是真贵。',act:'把价格说给3位目标用户，记录他们的第一反应。',f:['问过的人','他们的反应','是否调整']},
+ {t:'定稿价格与交付说明',talk:'价格和边界都要落在纸面上，之后直接发给顾客。',act:'写成一段可以直接发给顾客的说明。',f:['最终定价','交付说明（一段话）']}
+]},
+{name:'渠道成交',desc:'接触市场，检验真实购买意愿',blind:'被拒绝是数据，不是失败。每一次拒绝的原因都比成交更值钱。',steps:[
+ {t:'列出可能渠道',talk:'渠道就是你的用户在哪里出没。学校门口、社群、集市都可能是渠道。',act:'列出3个可能接触到目标用户的地方，各写一句理由。',f:['候选渠道','每个渠道的理由']},
+ {t:'选一个先试',talk:'一次只试一个渠道，测出结果再说下一个。',act:'从候选里挑一个成本最低的开始。',f:['我先试的渠道','选择原因']},
+ {t:'准备成交材料',talk:'介绍要在30秒内讲完：帮谁、解决什么、多少钱。',act:'准备一句话介绍和一个能展示的样品或图片。',f:['一句话介绍','展示或样品']},
+ {t:'开口接触真实用户',talk:'这一步最难也最关键：真的开口，真的被拒绝，真的成交。',act:'在选定渠道接触至少5位真实用户，记录每个人的第一反应。',f:['接触了几位','他们的第一反应']},
+ {t:'记录成交结果',talk:'买或不买都要问清为什么，原因才是下一版的依据。',act:'记录每一位的结果和原因，尽量记原话。',f:['成交情况','没成交的原因','原话记录']},
+ {t:'复盘渠道表现',talk:'渠道没有好坏，只有适不适合你。',act:'对比投入和结果，决定继续深耕还是换渠道。',f:['这个渠道值得继续吗','下一步的决定']}
+]},
+{name:'交付复盘',desc:'交付、听反馈、决定下一版怎么改',blind:'复盘的产出不是感想，是一份明确的改动清单。',steps:[
+ {t:'按约定交付',talk:'按说好的时间、说好的内容交付，这是信用的开始。',act:'完成第一次真实交付，请对方确认收到。',f:['交付给谁','交付了什么','对方确认']},
+ {t:'收集使用反馈',talk:'交付后的反馈才最真实，用没用比说什么都准。',act:'交付几天后回访，记录实际使用情况和与承诺的差距。',f:['使用后的反馈','与承诺的差距']},
+ {t:'处理一次售后',talk:'售后不是麻烦，是第二次成交的机会。',act:'认真处理一次追问或不满，记录处理过程和结果。',f:['遇到的问题','我怎么处理','对方是否满意']},
+ {t:'决定下一版改什么',talk:'根据反馈列出改动清单：保留的、修改的、新增的。',act:'写下下一版的具体改动。',f:['保留的','修改的','新增的']},
+ {t:'写项目复盘卡',talk:'复盘回答三个问题：做得好的、待改进的、学到的。',act:'写下三件事，各一句话。',f:['做得好的','待改进的','学到的']},
+ {t:'规划下一轮',talk:'一个项目的结束，是下一个项目的开始。',act:'决定是迭代这一版，还是带着新问题回到第一关重新来。',f:['下一步计划','下一个问题或迭代方向']}
+]}
+];
+const TOTAL_STEPS = 42;
+const BENEFITS = ['7关42步全部解锁','完整模板、案例与学习引导','每天2次免费真人导师提问机会','创业AI导师：不设每日提问次数上限，按已购次数使用，次数包按需另购','最多10个项目分别记录进度','家长绑定后查看进展与最终回复'];
+const OPEN_STEPS = ['打开统一入口：在浏览器打开链接，点击学生端。','选择平台已付款：点击会员开通入口，再选择已在其他平台付款、申请开通。','填写自己的购买信息：购买平台、平台账号、订单编号、实际购买会员年限。','提交申请，等待核验：核验通过后会员开通，开始推进自己的项目。'];
+const BLIND = GATES.map(g=>g.blind);
+
+/* ================= 状态 ================= */
+const KEY='venture_route_v1';
+let DB=null;
+function freshDB(){return {v:3,member:{active:false,until:''},aiCredits:0,projects:[],currentPid:'',mentorQs:[],aiChats:{},applications:[],bindCode:'',seed:true};}
+function load(){try{const raw=localStorage.getItem(KEY);if(!raw){DB=demoDB();save();}else{DB=JSON.parse(raw)||demoDB();if(!DB.projects||!DB.projects.length)DB=demoDB();}}catch(e){DB=demoDB();}checkExpire();}
+function save(){localStorage.setItem(KEY,JSON.stringify(DB));}
+function checkExpire(){if(DB.member.active&&DB.member.until&&DB.member.until<todayKey()){DB.member.active=false;}}
+function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function uid(){return Math.random().toString(36).slice(2,9);}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+let toastTimer=null;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.style.display='none';},2200);}
+
+/* ================= 路线解锁逻辑 ================= */
+function curProject(){return DB.projects.find(p=>p.id===DB.currentPid)||null;}
+function stepKey(g,s){return g+'-'+s;}
+function isDone(p,g,s){return !!(p&&p.steps&&p.steps[stepKey(g,s)]&&p.steps[stepKey(g,s)].done);}
+function doneCount(p){if(!p)return 0;let n=0;for(let g=1;g<=7;g++)for(let s=1;s<=6;s++)if(isDone(p,g,s))n++;return n;}
+/* 全程顺序解锁：第 idx 步（1..42）完成上一步才能做；试用模式只能做第1关 */
+function stepUnlocked(p,g,s){if(!p)return false;const idx=(g-1)*6+s;if(!DB.member.active&&g>1)return false;if(isDone(p,g,s))return true;if(idx===1)return true;const pg=Math.floor((idx-2)/6)+1,ps=(idx-2)%6+1;return isDone(p,pg,ps);}
+function currentGate(p){if(!p)return 1;for(let g=1;g<=7;g++){for(let s=1;s<=6;s++)if(stepUnlocked(p,g,s)&&!isDone(p,g,s))return g;}return 7;}
+function nextStep(p){for(let g=1;g<=7;g++)for(let s=1;s<=6;s++)if(stepUnlocked(p,g,s)&&!isDone(p,g,s))return {g,s};return null;}
+function gateDone(p,g){let n=0;for(let s=1;s<=6;s++)if(isDone(p,g,s))n++;return n;}
+
+/* ================= 视图框架 ================= */
+let TAB='route';
+function setTab(t){TAB=t;document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));render();}
+function render(){updateHeader();const v=document.getElementById('view');if(TAB==='route')v.innerHTML=viewRoute();else if(TAB==='proj')v.innerHTML=viewProj();else if(TAB==='mentor')v.innerHTML=viewMentor();else if(TAB==='parent')v.innerHTML=viewParent();else v.innerHTML=viewMember();}
+function updateHeader(){const p=curProject();const n=p?doneCount(p):0;document.getElementById('pbar').style.width=(n/TOTAL_STEPS*100).toFixed(1)+'%';document.getElementById('ptext').textContent='实践路线 '+n+' / '+TOTAL_STEPS+' 步';document.getElementById('pgate').textContent=p?('当前第'+currentGate(p)+'关 '+GATES[currentGate(p)-1].name):'未选择项目';const c=document.getElementById('mchip');if(DB.member.active){c.textContent='会员至 '+DB.member.until;c.className='mchip';}else{c.textContent='试用模式';c.className='mchip no';}}
+
+/* ================= 路线页 ================= */
+function viewRoute(){const p=curProject();
+ let head;
+ if(!p){head='<div class="card"><div class="h2">还没有项目</div><div class="sub">先到「项目」页新建一个项目，再回到这里开始 7 关 42 步。</div><div style="height:10px"></div><button class="btn small" onclick="go(\'proj\')">去新建项目</button></div>';}
+ else{const ns=nextStep(p);
+  head='<div class="card">'+(DB.member.active?'':'<div class="mintbox">试用模式：第 1 关可完整体验，开通会员解锁全部 7 关 42 步。<small>到「会员」页查看开通方式。</small></div>')+
+  '<div class="h2">'+esc(p.name)+'</div><div class="sub">'+(ns?('当前推进：第'+ns.g+'关 '+GATES[ns.g-1].name+' · 第'+ns.s+'步 '+GATES[ns.g-1].steps[ns.s-1].t):'42 步已全部完成，回到复盘规划下一轮。')+'</div>'+(ns?'<div style="height:10px"></div><button class="btn" onclick="openStep('+ns.g+','+ns.s+')">继续这一步</button>':'')+'</div>';}
+ let gates='';
+ for(let g=1;g<=7;g++){const gd=GATES[g-1];const dn=curProject()?gateDone(curProject(),g):0;const locked=!(DB.member.active||g===1);const cls=curProject()&&currentGate(curProject())===g&&!locked?'gate cur':(locked?'gate locked':'gate');
+  let rows='';
+  for(let s=1;s<=6;s++){const st=gd.steps[s-1];const done=curProject()?isDone(curProject(),g,s):false;const unl=curProject()?stepUnlocked(curProject(),g,s):false;
+   rows+='<div class="steprow '+(done?'done':(unl?'':'locked'))+'" '+(unl?('onclick="openStep('+g+','+s+')"'):'')+'><span class="snum">'+(done?'✓':s)+'</span><span><div class="stitle">'+esc(st.t)+'</div><div class="ssub">'+(done?'已完成，证据已记录':(unl?'点击填写模板，拿到证据':'先完成上一步'))+'</div></span><span class="smark '+(unl?'':'lock')+'">'+(done?'完成':(unl?'去填':'未解锁'))+'</span></div>';}
+  gates+='<div class="'+cls+'"><div class="gatehead" onclick="toggleGate(this)"><span class="gnum">'+String(g).padStart(2,'0')+'</span><span><div class="gname">'+esc(gd.name)+'</div><div class="gdesc">'+esc(gd.desc)+'</div></span><span class="gstat">'+(locked?'会员解锁':dn+'/6')+'</span></div><div class="gatebody" style="display:none">'+rows+'</div></div>';}
+ return head+'<div class="sect">7 关 42 步 · 先拿到证据，再推进下一步</div>'+gates+
+ '<div class="mintbox">把“我觉得”，一步步变成真实证据。<small>每关 6 步。每一步都有引导和模板，填完证据才能解锁下一步。</small></div>';}
+function toggleGate(el){const b=el.nextElementSibling;b.style.display=b.style.display==='none'?'block':'none';}
+function go(t){setTab(t);}
+
+/* ================= 步骤弹层 ================= */
+let curStep=null;
+function openStep(g,s){const p=curProject();if(!p){toast('请先新建一个项目');return;}if(!stepUnlocked(p,g,s)){toast('先完成上一步，再推进');return;}
+ const gd=GATES[g-1],st=gd.steps[s-1];const saved=p.steps&&p.steps[stepKey(g,s)];
+ curStep={g,s};
+ let tpl='';st.f.forEach((f,i)=>{tpl+='<label class="f">'+esc(f)+'</label><textarea id="tpl_'+i+'" placeholder="填入你亲自观察或做到的内容">'+esc(saved&&saved.fields&&saved.fields[f]||'')+'</textarea>';});
+ document.getElementById('sheet').innerHTML=
+ '<div class="sheethead"><div><div class="sect">第'+g+'关 '+esc(gd.name)+' · 第'+s+'步</div><div class="h1" style="font-size:19px">'+esc(st.t)+'</div></div><button class="xbtn" onclick="closeModal()">✕</button></div>'+
+ '<div class="guidecard"><span class="gn">1</span><span><div class="gt">白话讲清楚</div><div class="gd">'+esc(st.talk)+'</div></span></div>'+
+ '<div class="guidecard"><span class="gn">2</span><span><div class="gt">按顺序行动</div><div class="gd">'+esc(st.act)+'</div></span></div>'+
+ '<div class="guidecard"><span class="gn">3</span><span><div class="gt">照模板填写</div><div class="gd">在提示后写自己的内容，也能自行修改。填完保存为这一步的证据。</div></span></div>'+
+ '<div class="tplbox"><div class="tpltitle">模板填写 · 填入你亲自观察到的内容</div>'+tpl+'</div>'+
+ '<button class="btn" onclick="submitStep()">保存证据，完成这一步</button>'+
+ (saved&&saved.done?'<div class="mintbox" style="margin-top:10px">这一步已完成（'+esc(saved.at||'')+'），可随时修改证据。</div>':'');
+ document.getElementById('modal').classList.add('open');}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+ function submitStep(){const p=curProject();if(!p||!curStep)return;const st=GATES[curStep.g-1].steps[curStep.s-1];const fields={};let empty=0;
+ st.f.forEach((f,i)=>{const el=document.getElementById('tpl_'+i);const val=(el&&el.value||'').trim();if(val)fields[f]=val;else empty++;});
+ if(empty===st.f.length){toast('先填至少一条证据，再保存');return;}
+ if(!p.steps)p.steps={};p.steps[stepKey(curStep.g,curStep.s)]={fields:fields,done:true,at:todayKey()};save();closeModal();toast('已记录证据，继续下一步');render();}
+
+/* ================= 项目页 ================= */
+function viewProj(){const lim=DB.member.active?MAX_PROJECTS:1;let rows='';
+ DB.projects.forEach(p=>{const n=doneCount(p);rows+='<div class="card" style="padding:13px 14px"><div class="row"><span class="h2" style="flex:1">'+esc(p.name)+'</span>'+(p.id===DB.currentPid?'<span class="pill">当前项目</span>':'<button class="btn small ghost" onclick="switchProject(\''+p.id+'\')">切换</button>')+'</div><div class="sub">进度 '+n+' / '+TOTAL_STEPS+' 步 · 当前第'+currentGate(p)+'关 '+GATES[currentGate(p)-1].name+'</div><div class="row" style="margin-top:8px"><button class="btn small ghost" onclick="openProject(\''+p.id+'\')">打开路线</button><button class="btn small ghost" style="color:var(--red);border-color:var(--red)" onclick="delProject(\''+p.id+'\')">删除</button></div></div>';});
+ if(!rows)rows='<div class="empty">还没有项目。从一个真实问题出发，把想法拿去试一试。</div>';
+ return '<div class="sect">项目记录 · 一个项目一份记录，各自保存进度</div>'+rows+
+ '<div class="card"><div class="h2">新建项目</div><div class="sub">最多同时管理 '+lim+' 个项目'+(DB.member.active?'':'（试用模式 1 个，开通会员 10 个）')+'。</div><div style="height:8px"></div><input id="np_name" placeholder="项目名，例如：校园错题打印服务" maxlength="20"><div style="height:8px"></div><button class="btn" onclick="createProject()">新建项目</button></div>';}
+function createProject(){const lim=DB.member.active?MAX_PROJECTS:1;if(DB.projects.length>=lim){toast(DB.member.active?'最多同时管理 10 个项目':'试用模式只能建 1 个项目，开通会员解锁 10 个');return;}const el=document.getElementById('np_name');const name=(el&&el.value||'').trim();if(!name){toast('先给项目起个名字');return;}
+ const p={id:uid(),name:name,created:todayKey(),steps:{}};DB.projects.push(p);DB.currentPid=p.id;save();toast('项目已创建，开始第一关');setTab('route');}
+function switchProject(id){DB.currentPid=id;save();toast('已切换');render();}
+function openProject(id){DB.currentPid=id;save();setTab('route');}
+function delProject(id){const p=DB.projects.find(x=>x.id===id);if(!p)return;if(!confirm('确定删除项目「'+p.name+'」？记录将一并删除。'))return;DB.projects=DB.projects.filter(x=>x.id!==id);if(DB.currentPid===id)DB.currentPid=DB.projects.length?DB.projects[0].id:'';save();render();}
+
+/* ================= 导师页 ================= */
+function freeUsedToday(){const t=todayKey();return DB.mentorQs.filter(q=>q.day===t&&q.kind==='mentor').length;}
+function viewMentor(){const p=curProject();
+ let mentor='<div class="greenbox"><div class="big">每天 '+FREE_MENTOR_PER_DAY+' 次<span class="gold"> 免费提问机会</span></div><div class="sub" style="color:#CDE0D4">真人导师 · 带着真实项目、具体卡点来问</div></div>';
+ if(!DB.member.active)mentor+='<div class="mintbox">真人导师提问是会员权益，开通会员后可用。<small>到「会员」页查看开通方式。</small></div>';
+ mentor+='<div class="card"><div class="h2">向真人导师提问</div><div class="sub">先把情况讲清楚，真人审阅后会结合你的项目给出下一步建议。</div>'+
+ '<label class="f">我在做什么？</label><textarea id="mq1"></textarea>'+
+ '<label class="f">已经试过什么？</label><textarea id="mq2"></textarea>'+
+ '<label class="f">卡在哪里？</label><textarea id="mq3"></textarea>'+
+ '<div style="height:10px"></div><button class="btn" onclick="askMentor()">提交提问（今天还剩 '+(DB.member.active?FREE_MENTOR_PER_DAY-freeUsedToday():0)+' 次）</button></div>';
+ const mqs=DB.mentorQs.filter(q=>q.kind==='mentor').slice().reverse();
+ mentor+='<div class="sect">我的提问与回复</div>';
+ if(!mqs.length)mentor+='<div class="empty">还没有提问记录</div>';
+ mqs.slice(0,8).forEach(q=>{mentor+='<div class="qcard"><b style="font-size:13px">'+esc(q.proj||'')+'</b><div class="sub">我在做什么：'+esc(q.q1)+'</div><div class="sub">试过什么：'+esc(q.q2)+'</div><div class="sub">卡在哪里：'+esc(q.q3)+'</div><div class="qmeta">'+esc(q.day)+(q.reply?'':' · 待真人回复')+'</div>'+(q.reply?'<div class="replybox"><b>导师回复 · '+esc(q.replyAt||'')+'</b>'+esc(q.reply)+'</div>':'')+'</div>';});
+ /* AI */
+ const g=p?currentGate(p):1;
+ let ai='<div class="sect">创业 AI 导师 · 随项目提问，帮你理清思路</div><div class="card"><div class="row"><span class="h2" style="flex:1">AI 次数余额</span><span class="h1" style="color:var(--green)">'+DB.aiCredits+' 次</span></div><div class="sub">结合当前项目上下文，辅助拆问题、找盲点。成功生成完整回复才扣次。</div></div>'+
+ '<div class="creditrow">'+PACKS.map((pk,i)=>'<div class="creditpack'+(i===0?' hot':'')+'" onclick="buyPack('+i+')"><div class="n">'+pk.n+'次</div><div class="p">'+pk.p+'元</div></div>').join('')+'</div>'+
+ '<div class="mintbox">会员后自行按需购买次数包，按自己的实际需要选择。<small>调用失败或未生成完整回复，不扣次数。</small></div>'+
+ '<div class="card"><div class="h2">向 AI 导师提问</div><div class="sub">当前项目：'+(p?esc(p.name)+' · 第'+g+'关 '+GATES[g-1].name:'未选择项目')+'</div><div style="height:8px"></div><textarea id="aiq" placeholder="例如：我觉得定价太高没人买，怎么办？"></textarea><div style="height:8px"></div><button class="btn" onclick="askAI()">提问（扣 1 次）</button></div><div class="chat" id="aichat">'+aiChatHTML()+'</div>';
+ return mentor+'<div style="height:6px"></div>'+ai;}
+function aiChatHTML(){const p=curProject();const list=p&&(DB.aiChats[p.id]||[]);if(!list||!list.length)return '<div class="empty">还没有 AI 对话</div>';return list.map(m=>'<div class="bub '+(m.role==='q'?'q':'a')+'">'+esc(m.text)+'</div>').join('');}
+function buyPack(i){const pk=PACKS[i];if(!confirm('模拟购买 '+pk.n+'次/'+pk.p+'元 的 AI 次数包？（本地演示，不产生真实支付）'))return;DB.aiCredits+=pk.n;save();toast('已到账 '+pk.n+' 次');render();}
+function askMentor(){if(!DB.member.active){toast('真人导师提问是会员权益');return;}if(freeUsedToday()>=FREE_MENTOR_PER_DAY){toast('今天 2 次免费机会已用完，明天再来');return;}
+ const q1=(document.getElementById('mq1')&&document.getElementById('mq1').value||'').trim();const q2=(document.getElementById('mq2')&&document.getElementById('mq2').value||'').trim();const q3=(document.getElementById('mq3')&&document.getElementById('mq3').value||'').trim();
+ if(!q1||!q3){toast('把“我在做什么”和“卡在哪里”讲清楚');return;}
+ const p=curProject();DB.mentorQs.push({id:uid(),kind:'mentor',pid:p?p.id:'',proj:p?p.name:'',q1:q1,q2:q2,q3:q3,day:todayKey(),at:todayKey(),reply:'',replyAt:''});save();toast('已提交，等待真人审阅回复');render();}
+function askAI(){const p=curProject();if(!p){toast('先选择一个项目');return;}if(DB.aiCredits<1){toast('次数不足，先购买次数包');return;}
+ const el=document.getElementById('aiq');const q=(el&&el.value||'').trim();if(!q){toast('先写下你的问题');return;}
+ let reply='';
+ if(AI_ENDPOINT){/* 已配置真实 AI 接口：可在此把项目上下文与问题发给接口，失败则不生成回复、不扣次 */}
+ if(!reply)reply=localAIReply(p,q);
+ const list=DB.aiChats[p.id]||(DB.aiChats[p.id]=[]);list.push({role:'q',text:q,at:todayKey()});list.push({role:'a',text:reply,at:todayKey()});
+ DB.aiCredits-=1;/* 成功生成完整回复才扣次 */save();render();}
+function localAIReply(p,q){
+ const g=currentGate(p),gd=GATES[g-1];
+ const blind=gd.blind;
+ const s1=gd.steps[Math.min(5,gd.steps.length-1)];
+ const lines=['【先对齐目标】你现在在第'+g+'关「'+gd.name+'」，这一关要做的是：'+gd.desc+'。',
+ '',
+ '【拆解你的问题】关于“'+q.slice(0,40)+'”，建议拆成三小步：',
+ '1. 把现状写具体：谁、在哪、什么时候、发生了什么，用事实不用形容词；',
+ '2. 对照本关第“'+s1.t+'”这一步，检查你手里的证据够不够；',
+ '3. 找一位真实用户或导师确认你的判断，再决定下一步。',
+ '',
+ '【可能的盲点】'+blind,
+ '',
+ '【下一步行动】回到路线里，把当前步的证据补完整，拿着新证据再问我。'];
+ return lines.join('\n');}
+
+/* ================= 家长页 ================= */
+let parentOK=false;
+function viewParent(){
+ if(parentOK)return parentDash();
+ const code=DB.bindCode||'';
+ return '<div class="sect">家庭陪伴 · 孩子在行动，家长看见成长的过程</div>'+
+ '<div class="greenbox"><div class="big">学生端：亲自做，留下自己的证据</div><div class="sub" style="color:#CDE0D4">做真实任务 · 记录内容 · 向导师提问</div></div>'+
+ '<div class="card"><div class="h2">家长端：看进度，也看过程</div><div class="sub">家长绑定孩子账户后，即可查看：孩子推进到了哪一关、提交了哪些真实任务、提出了什么问题、收到了怎样的最终回复。</div>'+
+ '<div style="height:10px"></div><div class="mintbox">绑定码：<b style="font-size:20px;letter-spacing:4px">'+(code||'未生成')+'</b><small>'+(code?'请孩子在设备上把此码告诉家长，家长在下方输入即可查看。':'点击下方生成绑定码')+'</small></div>'+
+ (code?'':'<button class="btn" onclick="genBind()">生成绑定码</button>')+
+ '<div style="height:10px"></div><input id="pcode" placeholder="家长输入绑定码"><div style="height:8px"></div><button class="btn gold" onclick="parentLogin()">我是家长，查看孩子进度</button></div>'+
+ '<div class="card"><div class="h2">导师 / 管理入口</div><div class="sub">导师回复提问、会员开通核验，在这里进入。默认管理码 '+ADMIN_CODE+'，可在代码顶部修改。</div><div style="height:8px"></div><input id="acode" type="password" placeholder="输入管理码"><div style="height:8px"></div><button class="btn ghost" onclick="adminLogin()">进入管理端</button></div>'+
+ '<div class="card"><div class="h2">演示数据（展示用）</div><div class="sub">打开应用即已载入 10 个模拟项目记录，无需任何操作。想从空白开始演示，可在这里清空；重新打开页面会恢复演示数据。</div><div class="row" style="margin-top:8px"><button class="btn small" onclick="loadDemo()">重新载入演示数据</button><button class="btn small ghost" style="color:var(--red);border-color:var(--red)" onclick="clearAllData()">清空回空白</button></div></div>'+
+ '<div class="mintbox">看见孩子怎么想、怎么试，而不只问“做完没”。</div>';}
+function genBind(){if(!DB.bindCode){DB.bindCode=Math.random().toString(36).slice(2,8).toUpperCase();save();}render();}
+function parentLogin(){const el=document.getElementById('pcode');const v=(el&&el.value||'').trim().toUpperCase();if(!DB.bindCode){toast('孩子还没生成绑定码');return;}if(v!==DB.bindCode){toast('绑定码不对');return;}parentOK=true;render();}
+function adminLogin(){const el=document.getElementById('acode');const v=(el&&el.value||'').trim();if(v!==ADMIN_CODE){toast('管理码不对');return;}parentOK=true;ADMIN=true;render();}
+let ADMIN=false;
+function parentBack(){parentOK=false;ADMIN=false;setTab('parent');}
+function parentDash(){
+ const p=curProject();const n=p?doneCount(p):0;
+ let ev='';const items=[];
+ DB.projects.forEach(pp=>{Object.keys(pp.steps||{}).forEach(k=>{const st=pp.steps[k];const g=+k.split('-')[0],s=+k.split('-')[1];const gd=GATES[g-1];items.push({proj:pp.name,title:'第'+g+'关 '+gd.name+' · 第'+s+'步 '+gd.steps[s-1].t,fields:st.fields,at:st.at});});});
+ items.sort((a,b)=>(b.at||'').localeCompare(a.at||''));
+ items.slice(0,10).forEach(it=>{const fs=Object.keys(it.fields).map(f=>'<span class="em">'+esc(f)+'：</span>'+esc(it.fields[f])).join('<br>');ev+='<div class="evid"><b>'+esc(it.proj)+' · '+esc(it.title)+'</b><br>'+fs+'<br><span class="em">'+esc(it.at)+'</span></div>';});
+ if(!ev)ev='<div class="empty">还没有提交的任务</div>';
+ let qs='';DB.mentorQs.slice().reverse().slice(0,10).forEach(q=>{qs+='<div class="qcard"><b style="font-size:13px">'+esc(q.proj||'')+' · 提问</b><div class="sub">卡在哪里：'+esc(q.q3)+'</div><div class="qmeta">'+esc(q.day)+(q.reply?'':' · 待回复')+'</div>'+(q.reply?'<div class="replybox"><b>导师回复</b>'+esc(q.reply)+'</div>':(ADMIN?'<div style="height:8px"></div><textarea id="rp_'+q.id+'" placeholder="导师在此回复"></textarea><div style="height:6px"></div><button class="btn small" onclick="replyMentor(\''+q.id+'\')">提交回复</button>':''))+'</div>';});
+ if(!qs)qs='<div class="empty">还没有提问</div>';
+ let head='<div class="row" style="margin-bottom:10px"><button class="btn small ghost" onclick="parentBack()">返回</button>'+(ADMIN?'<span class="pill gold">管理端</span>':'<span class="pill">家长端</span>')+'</div>';
+ let dash=head+'<div class="card"><div class="h2">'+esc(p?p.name:'未选择项目')+'</div><div class="sub">推进到了第'+(p?currentGate(p):'-')+'关 '+GATES[(p?currentGate(p):1)-1].name+' · 已完成 '+n+' / '+TOTAL_STEPS+' 步</div><div class="progressbar" style="margin-top:10px"><i style="width:'+(n/TOTAL_STEPS*100)+'%"></i></div></div>';
+ if(ADMIN){const pend=DB.applications.filter(a=>a.status==='pending');
+  let ap='';pend.forEach(a=>{ap+='<div class="qcard"><b style="font-size:13px">会员开通申请</b><div class="kv"><span class="k">购买平台</span>'+esc(a.platform)+'</div><div class="kv"><span class="k">平台账号</span>'+esc(a.account)+'</div><div class="kv"><span class="k">订单编号</span>'+esc(a.orderNo)+'</div><div class="kv"><span class="k">会员年限</span>'+esc(a.years)+'</div><div class="kv"><span class="k">申请日期</span>'+esc(a.day)+'</div><div style="height:8px"></div><div class="row"><button class="btn small" onclick="approveApp(\''+a.id+'\')">核验通过，开通</button><button class="btn small ghost" style="color:var(--red);border-color:var(--red)" onclick="rejectApp(\''+a.id+'\')">驳回</button></div></div>';});
+  if(!ap)ap='<div class="empty">没有待核验的申请</div>';
+  dash+='<div class="sect">会员开通核验</div>'+ap;}
+ dash+='<div class="sect">提交了哪些真实任务</div>'+ev+'<div class="sect">提出了什么问题 · 收到了怎样的回复</div>'+qs;
+ return dash;}
+function replyMentor(qid){const el=document.getElementById('rp_'+qid);const v=(el&&el.value||'').trim();if(!v){toast('先写回复内容');return;}const q=DB.mentorQs.find(x=>x.id===qid);if(q){q.reply=v;q.replyAt=todayKey();save();toast('已回复');render();}}
+function approveApp(id){const a=DB.applications.find(x=>x.id===id);if(!a)return;a.status='ok';const years=parseInt(a.years,10)||1;const d=new Date();d.setDate(d.getDate()+365*years);DB.member={active:true,until:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};save();toast('会员已开通至 '+DB.member.until);render();}
+function rejectApp(id){const a=DB.applications.find(x=>x.id===id);if(a){a.status='no';save();}render();}
+
+/* ================= 会员页 ================= */
+function viewMember(){
+ const m=DB.member;
+ let status='<div class="greenbox"><div class="big">解锁会员功能</div><div class="sub" style="color:#CDE0D4">'+(m.active?'会员生效中，有效至 '+m.until+'。不是赶一次营期，而是持续使用这套实践系统。':'本商品为一年会员，开通后有效期 365 天。年龄小的孩子，建议家长适度陪同。')+'</div></div>';
+ let ben='<div class="sect">会员解锁内容</div><div class="card">';
+ BENEFITS.forEach((b,i)=>{ben+='<div class="row" style="padding:8px 0;border-bottom:1px dashed #EFEAE0"><span class="pill">'+String(i+1).padStart(2,'0')+'</span><span style="font-size:13.5px;font-weight:600;flex:1">'+esc(b)+'</span></div>';});
+ ben+='</div>';
+ let flow='<div class="sect">购买后 · 这样开始使用</div><div class="card">';
+ OPEN_STEPS.forEach((s,i)=>{flow+='<div class="row" style="padding:9px 0;border-bottom:1px dashed #EFEAE0"><span class="gnum" style="min-width:26px;height:26px;flex:0 0 26px;font-size:12px">'+(i+1)+'</span><span style="font-size:13px;line-height:1.5">'+esc(s)+'</span></div>';});
+ flow+='<div class="sub" style="margin-top:8px">无需在系统内再次付款。</div></div>';
+ let apply='<div class="sect">已在其他平台付款？申请开通</div><div class="card">'+
+ '<label class="f">购买平台</label><input id="ap_platform" placeholder="例如：淘宝 / 微信小店">'+
+ '<label class="f">平台账号</label><input id="ap_account" placeholder="购买时使用的账号">'+
+ '<label class="f">订单编号</label><input id="ap_order" placeholder="订单号或凭证截图编号">'+
+ '<label class="f">实际购买会员年限</label><select id="ap_years"><option>1</option><option>2</option><option>3</option></select>'+
+ '<div style="height:10px"></div><button class="btn" onclick="applyMember()">提交申请，等待核验</button>'+
+ '<div class="sub" style="margin-top:8px">核验通过后会员开通，开始推进自己的项目。</div></div>';
+ return status+ben+flow+apply;}
+function applyMember(){const platform=(document.getElementById('ap_platform')&&document.getElementById('ap_platform').value||'').trim();const account=(document.getElementById('ap_account')&&document.getElementById('ap_account').value||'').trim();const orderNo=(document.getElementById('ap_order')&&document.getElementById('ap_order').value||'').trim();const years=(document.getElementById('ap_years')&&document.getElementById('ap_years').value||'1');
+ if(!platform||!orderNo){toast('填写购买平台和订单编号');return;}
+ DB.applications.push({id:uid(),platform:platform,account:account,orderNo:orderNo,years:years,day:todayKey(),status:'pending'});save();toast('申请已提交，等待核验');render();}
+
+/* ================= 演示数据（展示用） ================= */
+function SD(f,at){return {fields:f,done:true,at:at};}
+function demoDB(){
+ var A={id:'demoA',name:'口算拍照批改小助手',created:'2026-10-12',steps:{
+ '1-1':SD({'麻烦一':'我妈批全班口算要花半小时，还批错过一张','麻烦二':'同桌抄错题抄一半就嫌烦，错题本越记越乱','麻烦三':'乐乐妈妈想帮孩子复习，但不知道昨天错在哪'},'2026-10-12'),
+ '1-2':SD({'三项打分':'批口算：熟悉5＋普遍4＋可动手5＝14；抄错题：3＋3＋2＝8；复习不知错在哪：2＋4＋3＝9','选出的麻烦':'家长批口算费时又容易批错','选择理由':'我妈就是数学老师，我能天天观察，还会用表格做统计，最做得动'},'2026-10-13'),
+ '1-3':SD({'谁遇到了':'三到五年级孩子的家长，尤其要批班级口算的','在什么场景':'晚上七点到九点，孩子写完口算等家长批','具体麻烦':'批得慢、容易看漏，孩子干等着'},'2026-10-14'),
+ '1-4':SD({'我找到的人':'我妈（数学班主任）、同班陈同学妈妈、楼下二年级乐乐妈妈','他们的经历':'三个人都每周至少批3次口算，批完还要自己归类错题','人数合计':'3人'},'2026-10-15'),
+ '1-5':SD({'我看到的证据':'拍下我妈一次批37份口算卷，从19:10批到19:52','证据来源':'学校办公室现场拍照','补充说明':'中途被电话打断一次，还批错了一张'},'2026-10-16'),
+ '1-6':SD({'我的问题卡（一句话）':'三到五年级孩子的家长，在每晚批口算作业时，要花半小时以上手动批改还容易批错。','我最想先解决它的原因':'我亲眼见过很多次，而且我能用表格和识图工具把它做出来'},'2026-10-17'),
+ '2-1':SD({'访谈对象名单':'我妈、陈妈妈、乐乐妈妈、我妈同事两位家长（共5人）','选择他们的原因':'都每周批口算3次以上，最容易问到真实做法'},'2026-10-18'),
+ '2-2':SD({'我准备的5个问题':'1.上次批口算是什么时候、用了多久？2.批完之后错题怎么处理？3.有没有批错过被孩子发现？4.批完你最希望直接拿到什么？5.如果有人帮你批，你会担心什么？'},'2026-10-19'),
+ '2-3':SD({'访谈对象':'陈妈妈（微信语音11分钟）','我听到的原话':'「我不是没时间，是批完还要自己数错在哪，这一步最烦」','我的记录':'她真正烦的是批完后的归类，不是批本身'},'2026-10-20'),
+ '2-4':SD({'第二位要点':'乐乐妈妈：怕自己标准不对批错','第三位要点':'我妈：43份卷平均要25分钟','相同的说法':'都提到批完后的归类比批改本身更费时间'},'2026-10-24'),
+ '2-5':SD({'共同痛点（原话）':'「批完还要自己数错在哪，太费劲了」','意外发现':'家长愿意花小钱，但要求当天就出结果'},'2026-10-25'),
+ '2-6':SD({'我的访谈结论':'值得做：5人里4人每周批3次以上，归类是最痛的一步；也适合我做，我有表格和识图工具。','对问题卡的新认识':'不该只批对错，重点是自动按知识点归类统计'},'2026-10-26'),
+ '3-1':SD({'目标用户画像':'30到45岁、孩子读三到五年级、每周至少批3次口算的家长，集中在班级微信群里','他们的典型场景':'晚上孩子写完作业后的半小时'},'2026-10-27'),
+ '3-2':SD({'帮他解决的核心问题':'批改慢，批完还要手动归类错题','带来的具体改变':'拍一张照片，几分钟内拿到批改结果和错题归类统计'},'2026-10-28'),
+ '3-3':SD({'我的独特优势':'我妈是数学老师能校对答案；我做过班级值日表小程序，熟悉表格自动统计','为什么值得用':'先帮班级群免费试一周，不用下载任何App'},'2026-10-29'),
+ '3-4':SD({'我的价值主张':'我帮三到五年级的家长，用拍照识别加自动统计的办法，解决口算批改慢、错题归类难的问题'},'2026-10-30'),
+ '3-5':SD({'不用会怎样':'自己手动批约25分钟','现有替代品':'收费的口算批改App、错题打印机','我的差别':'按周付费更便宜，而且多一个错题归类统计'},'2026-10-31'),
+ '3-6':SD({'定稿的价值主张':'帮三到五年级家长，拍照即得口算批改结果和错题归类，按周付费，不用装App','讲给用户后的反馈':'陈妈妈听完说「只要不让我自己数错题我就用」，说明抓对了点'},'2026-11-01'),
+ '4-1':SD({'第一版必须有的核心功能':'拍口算照片，自动出对错和各类错误的数量统计'},'2026-11-02'),
+ '4-2':SD({'我砍掉了什么':'账号登录、家长社区、打印导出、多孩模式','为什么可以晚点做':'先验证「拍照出统计」有没有人要，这些都不影响验证'},'2026-11-03'),
+ '4-3':SD({'我做了什么':'用在线表格加一个免费识图网页，搭了个提交页面','用了什么工具':'在线表格＋免费识图网页','花了多长时间':'两个周末，约9小时'},'2026-11-08'),
+ '4-4':SD({'试用的人':'乐乐妈妈','他做了什么':'拍下乐乐当天30道口算，几分钟后收到统计表','卡在哪里':'一开始找不到上传入口，我加了一行大字提示'},'2026-11-09'),
+ '4-5':SD({'他觉得好的':'「统计不用我自己数了」','他觉得别扭的':'字写得潦草就认不出来','他还希望有':'连着错几天的题能不能单独标出来'},'2026-11-10'),
+ '4-6':SD({'验证了什么':'5位试用家长里4位说统计功能有用','推翻了什么':'我以为大家最在意批改速度，其实更在意归类','下一版要改的':'加「连续错题」标记'},'2026-11-11'),
+ '5-1':SD({'材料与工具':'免费识图接口、在线表格、微信收款码','时间投入':'每周维护约1小时，按我接受的20元每小时折算','其他花费':'0元，起步全部用免费工具'},'2026-11-12'),
+ '5-2':SD({'单次成本合计':'约每班每周20元','计算过程':'20元每小时 × 每周1小时校对维护 ＝ 每班每周20元'},'2026-11-13'),
+ '5-3':SD({'我的定价':'每班每周19元，按月订阅60元','定价理由':'比一杯奶茶便宜，家长分摊每家不到2元'},'2026-11-14'),
+ '5-4':SD({'我交付什么':'工作日每天20:00前发当日批改统计，周一发周汇总','我不交付什么':'不批主观题，不保证潦草字迹100%识别，不做一对一讲解','交付时间':'工作日当天，节假日顺延'},'2026-11-15'),
+ '5-5':SD({'问过的人':'陈妈妈、乐乐妈妈和我妈的两位同事','他们的反应':'两位直接说便宜，一位要求先免费试一周，一位问能不能按月付','是否调整':'新增「新班级先免费试3天」规则'},'2026-11-16'),
+ '5-6':SD({'最终定价':'每班每周19元，按月订阅60元，新班级先免费试3天','交付说明（一段话）':'工作日每天晚上8点前，把当天口算批改统计发到班级群，含每类错误数量；不批主观题，不保证潦草字迹识别；节假日顺延。'},'2026-11-17'),
+ '6-1':SD({'候选渠道':'1.班级微信群 2.学校门口放学时段 3.小区业主群','每个渠道的理由':'班级群家长最集中；门口能当面演示；业主群能覆盖低年级'},'2026-11-18'),
+ '6-2':SD({'我先试的渠道':'我们班的班级微信群','选择原因':'我妈是班主任可以引荐，几乎零成本'},'2026-11-19'),
+ '6-3':SD({'一句话介绍':'拍张口算照片，晚上8点前收到对错统计和错题归类，每班每周19元','展示或样品':'乐乐妈妈试用周的真实统计表截图'},'2026-11-20'),
+ '6-4':SD({'接触了几位':'7位家长','他们的第一反应':'3位当场问怎么加入，2位说先观察，2位担心拍照会泄题'},'2026-11-22'),
+ '6-5':SD({'成交情况':'2个班订阅周付，合计每周38元','没成交的原因':'担心照片被存走泄题；想等期末看效果再说','原话记录':'「东西不错，但我想先看你们班用一个月的效果」'},'2026-11-23'),
+ '6-6':SD({'这个渠道值得继续吗':'值得，一个班级群就拿到2个班，成本几乎为零','下一步的决定':'先服务好这2个班，期末拿效果数据谈下学期续订'},'2026-11-24'),
+ '7-1':SD({'交付给谁':'三年级2班、四年级1班','交付了什么':'每天20:00前发批改统计，已连续交付12天','对方确认':'家长在群里回复「收到」，班主任说比手批的清单清楚'},'2026-11-25'),
+ '7-2':SD({'使用后的反馈':'家长会直接把统计表转给孩子看','与承诺的差距':'答应的「连续错题标记」还没上线，有家长问起'},'2026-12-01'),
+ '7-3':SD({'遇到的问题':'有一天识图接口抽风，识别结果全错','我怎么处理':'当晚人工复核重发并道歉，承诺以后加人工抽查环节','对方是否满意':'家长说「处理得挺快」，没有班级退订'},'2026-12-03')}};
+ var B={id:'demoB',name:'错题复习清单',created:'2026-11-08',steps:{
+ '1-1':SD({'麻烦一':'考前想看错题，翻半天找不到','麻烦二':'错题本抄完就再也没翻开过','麻烦三':'妈妈帮我抄的字太潦草，我自己都不想看'},'2026-11-08'),
+ '1-2':SD({'三项打分':'考前翻不到错题：熟悉5＋普遍4＋可动手5＝14；错题本不看：4＋4＋4＝12；字潦草：3＋2＋4＝9','选出的麻烦':'复习时找不到也懒得看自己错过的题','选择理由':'我自己期中前就吃这个亏，最有体会'},'2026-11-09'),
+ '1-3':SD({'谁遇到了':'五年级有错题习惯但复习时不知看哪些的同学','在什么场景':'期中期末复习前一晚翻错题本','具体麻烦':'错题抄了一遍，考前却从没回头看过'},'2026-11-10'),
+ '1-4':SD({'我找到的人':'同桌小凯、小组的林林、我妹妹','他们的经历':'三人都有完整错题本，都承认考前基本不看','人数合计':'3人'},'2026-11-11'),
+ '1-5':SD({'我看到的证据':'翻了小凯的错题本，10页里只有2页有复习痕迹','证据来源':'课间在教室拍的','补充说明':'那2页还是考前一晚临时画的线'},'2026-11-12'),
+ '1-6':SD({'我的问题卡（一句话）':'五年级学生在考前复习时，翻不到也懒得看自己抄过的错题。','我最想先解决它的原因':'我自己就是最典型的例子，改起来最有感觉'},'2026-11-13'),
+ '2-1':SD({'访谈对象名单':'小凯、林林、我妹妹、同学赵一（共4人）','选择他们的原因':'都有完整错题本，但都承认几乎不回头看'},'2026-11-14'),
+ '2-2':SD({'我准备的5个问题':'1.上次考前看错题是什么时候？2.看不下去的原因是什么？3.错题本平时怎么用？4.哪类错题你最想再看？5.上次考前你实际看了什么？'},'2026-11-15'),
+ '2-3':SD({'访谈对象':'小凯（课间面谈8分钟）','我听到的原话':'「抄的时候觉得自己会了，就不用再看了」','我的记录':'抄错题变成一种自我安慰'},'2026-11-16'),
+ '2-4':SD({'第二位要点':'林林：只回头看数学错题，语文的懒得抄','第三位要点':'赵一：错题本借给同学后要不回来了','相同的说法':'都只回头看「难题」，简单错的当没发生过'},'2026-11-19'),
+ '2-5':SD({'共同痛点（原话）':'「抄了也白抄，反正不看」','意外发现':'他们不是不想看，是想只看值得再看的那几道'},'2026-11-20'),
+ '2-6':SD({'我的访谈结论':'值得做：错题「值得再看」的筛选是空缺；适合我，我会做表格筛选。','对问题卡的新认识':'价值在筛选，不在收纳'},'2026-11-21'),
+ '3-1':SD({'目标用户画像':'五年级、有错题习惯但考前不知看哪些的同学，先从我们班做起','他们的典型场景':'考试前一晚和周末集中复习'},'2026-11-22'),
+ '3-2':SD({'帮他解决的核心问题':'错题太多，不知该看哪些','带来的具体改变':'每周自动挑出反复错的10道，考前照单复习'},'2026-11-23'),
+ '3-3':SD({'我的独特优势':'我自己是重度用户，班上同学容易被招来试用','为什么值得用':'比从头翻整本错题本省时间，只看最该看的'},'2026-11-24'),
+ '3-4':SD({'我的价值主张':'我帮五年级的同学，用反复错题自动筛选的办法，解决考前不知复习哪些错题的问题'},'2026-11-25'),
+ '3-5':SD({'不用会怎样':'从头翻错题本，或者干脆不复习','现有替代品':'老师考前划重点','我的差别':'按每个人自己的错题数据筛，不是全班一刀切'},'2026-11-26'),
+ '3-6':SD({'定稿的价值主张':'每周自动从你的错题里挑出反复错的10道，考前照单复习','讲给用户后的反馈':'林林说「只要别让我再抄一遍就行」，确认录入要省事'},'2026-11-28'),
+ '4-1':SD({'第一版必须有的核心功能':'把错题按出现次数排序，自动生成考前10题清单'},'2026-11-29'),
+ '4-2':SD({'我砍掉了什么':'拍照录入、多科目支持、同学排名对比','为什么可以晚点做':'先验证「筛出来的清单有人看」，录入方式可以后换'},'2026-11-30'),
+ '4-3':SD({'我做了什么':'用在线表格记下我和林林两周的错题，按出现次数排序','用了什么工具':'在线表格','花了多长时间':'一个周末约4小时'},'2026-12-01')}};
+ var C={id:'demoC',name:'真实素材作文训练',created:'2026-11-28',steps:{
+ '1-1':SD({'麻烦一':'写作文凑不够字数','麻烦二':'素材全是编的，被老师批「不真实」','麻烦三':'考前不知道该背哪些范文'},'2026-11-28'),
+ '1-2':SD({'三项打分':'没素材可写：熟悉5＋普遍5＋可动手3＝13；字数不够：4＋3＋2＝9；背范文：2＋3＋3＝8','选出的麻烦':'写作文没有真实素材可写','选择理由':'我自己每周憋周记憋到哭，体会最深'},'2026-11-29'),
+ '1-3':SD({'谁遇到了':'四年级到六年级写作文没素材的同学','在什么场景':'每周作文课前一晚','具体麻烦':'想不出真事，只能编'},'2026-11-30'),
+ '1-4':SD({'我找到的人':'我自己、堂姐、同学小雨和小舟','他们的经历':'四个人都被老师批过作文不真实','人数合计':'4人'},'2026-12-01'),
+ '1-5':SD({'我看到的证据':'翻了我的三本周记，「我的妈妈」写了三次，内容几乎一样','证据来源':'自己书桌','补充说明':'时间跨度整整一年'},'2026-12-02'),
+ '1-6':SD({'我的问题卡（一句话）':'小学中高年级同学每周写作文时，没有真实素材可写，只能编。','我最想先解决它的原因':'我编过也被批过，知道那种憋字的感觉'},'2026-12-03'),
+ '2-1':SD({'访谈对象名单':'堂姐、小雨、小舟（共3人）','选择他们的原因':'都被老师说过作文不真实，最能问到真实做法'},'2026-12-04'),
+ '2-2':SD({'我准备的5个问题':'1.上次作文写了什么？2.素材是哪来的？3.被老师批过什么？4.哪次写得最顺？5.你手机相册最近拍的什么？'},'2026-12-05')}};
+ var D={id:'demoD',name:'校园旧书漂流角',created:'2026-10-20',steps:{
+ '1-1':SD({'麻烦一':'看过的课外书堆在家占地方','麻烦二':'想看的书同学有，但借不到','麻烦三':'图书角的书太旧没人翻'},'2026-10-20'),
+ '1-2':SD({'三项打分':'旧书闲置：熟悉5＋普遍4＋可动手5＝14；借不到书：3＋4＋4＝11；书太旧：2＋3＋3＝8','选出的麻烦':'同学手里的旧书闲置，想看的却借不到','选择理由':'我自己书架就堆了一堆，班上同学也是'},'2026-10-21'),
+ '1-3':SD({'谁遇到了':'四年级到六年级的同学','在什么场景':'课间和放学前翻书架的时候','具体麻烦':'书看完就压箱底，想交换没有渠道'},'2026-10-22'),
+ '1-4':SD({'我找到的人':'小组4位同学、隔壁班表哥','他们的经历':'都有10本以上看完就闲置的课外书','人数合计':'5人'},'2026-10-23'),
+ '1-5':SD({'我看到的证据':'数了自己的书架，看完闲置的课外书23本','证据来源':'书桌前拍照','补充说明':'其中12本一年没翻过'},'2026-10-24'),
+ '1-6':SD({'我的问题卡（一句话）':'小学中高年级同学手里的旧课外书大量闲置，想交换又没有靠谱渠道。','我最想先解决它的原因':'家里23本闲置书是我一本一本数出来的'},'2026-10-25'),
+ '2-1':SD({'访谈对象名单':'小组同学4人、表哥、班主任（共6人）','选择他们的原因':'都有大量闲置书，班主任管图书角'},'2026-10-26'),
+ '2-2':SD({'我准备的5个问题':'1.上次买课外书是什么时候？2.看完的书怎么处理？3.借过同学的书吗？结果如何？4.愿意拿旧书换别的书吗？以前换过东西吗？5.你最担心换来的书什么样？'},'2026-10-27'),
+ '2-3':SD({'访谈对象':'表哥（周末面谈10分钟）','我听到的原话':'「我书多得没地方放，但一本都舍不得扔」','我的记录':'舍不得扔但也不看，缺的是流通渠道'},'2026-10-28'),
+ '2-4':SD({'第二位要点':'同学A：换书怕换到破损的','第三位要点':'同学B：怕书被借走不还','相同的说法':'都担心书的状态和归属说不清'},'2026-10-30'),
+ '2-5':SD({'共同痛点（原话）':'「书交换可以，但要记清楚是谁的」','意外发现':'登记规则比交换本身更重要'},'2026-10-31'),
+ '2-6':SD({'我的访谈结论':'值得做：闲置书多、交换意愿强，缺的是登记规则；适合我，我管过班级图书角。','对问题卡的新认识':'重点是「每本书有主」，不是建个大书堆'},'2026-11-01')}};
+ var E={id:'demoE',name:'班级绿植照看服务',created:'2026-11-02',steps:{
+ '1-1':SD({'麻烦一':'班级绿植两周就蔫一次','麻烦二':'假期没人浇水，回来全枯','麻烦三':'值日生轮到浇绿植总忘记'},'2026-11-02'),
+ '1-2':SD({'三项打分':'绿植养不活：熟悉4＋普遍5＋可动手5＝14；忘浇水：4＋4＋4＝12；假期断档：3＋5＋3＝11','选出的麻烦':'班级绿植总因没人按时照料养不活','选择理由':'我是班里的绿植管理员，最有体会'},'2026-11-03'),
+ '1-3':SD({'谁遇到了':'有绿植或种植角的班级','在什么场景':'每周五天课间和节假日','具体麻烦':'浇水没人盯，假期直接断档'},'2026-11-04'),
+ '1-4':SD({'我找到的人':'我们班、隔壁两个班的绿植管理员','他们的经历':'三个班的绿植这学期都蔫过','人数合计':'3人'},'2026-11-05'),
+ '1-5':SD({'我看到的证据':'拍了隔壁班窗台3盆枯掉的绿萝','证据来源':'隔壁班教室','补充说明':'标签写着两周前刚换的新盆'},'2026-11-06'),
+ '1-6':SD({'我的问题卡（一句话）':'班级绿植在课间和假期没人按时照料，一学期要蔫好几轮。','我最想先解决它的原因':'三个班都中招，是普遍规律不是个例'},'2026-11-07'),
+ '2-1':SD({'访谈对象名单':'三个班的绿植管理员、两位班主任','选择他们的原因':'直接负责绿植，最知道断档在哪'},'2026-11-08'),
+ '2-2':SD({'我准备的5个问题':'1.绿植上次蔫是什么时候？2.谁负责浇、怎么提醒？3.假期怎么处理？4.蔫了之后谁负责换？5.试过什么办法？'},'2026-11-09'),
+ '2-3':SD({'访谈对象':'隔壁班管理员（课间5分钟）','我听到的原话':'「不是我忘，是轮到我那天我根本不记得今天是几号」','我的记录':'是提醒机制缺失，不是责任心问题'},'2026-11-10'),
+ '2-4':SD({'第二位要点':'二班管理员：假期回来全枯，直接扔了换新','第三位要点':'三班：让住得近的同学假期来校浇水','相同的说法':'都缺一个固定的提醒和假期托管安排'},'2026-11-12'),
+ '2-5':SD({'共同痛点（原话）':'「不是不想管，是真记不住」','意外发现':'假期托管是最痛的一段'},'2026-11-13'),
+ '2-6':SD({'我的访谈结论':'值得做：提醒和假期托管两个需求都真实；适合我，我会做日历提醒表。','对问题卡的新认识':'方案要覆盖假期，只管工作日没用'},'2026-11-14'),
+ '3-1':SD({'目标用户画像':'校内班级的绿植管理员和班主任，先做隔壁两个班','他们的典型场景':'每周课间浇水和寒暑假前后'},'2026-11-15'),
+ '3-2':SD({'帮他解决的核心问题':'绿植总被忘记浇、假期没人管','带来的具体改变':'一张值日提醒表加假期托管排班，蔫掉的绿植明显变少'},'2026-11-16'),
+ '3-3':SD({'我的独特优势':'我自己就是绿植管理员，三个班都认识我','为什么值得用':'不收费，先用我们班做样板给大家看'},'2026-11-17')}};
+ var F={id:'demoF',name:'周末跳蚤市场小摊',created:'2026-11-22',steps:{
+ '1-1':SD({'麻烦一':'小区跳蚤市场摊位一半空着','麻烦二':'居民闲置玩具没处卖','麻烦三':'想摆摊不知道卖什么'},'2026-11-22'),
+ '1-2':SD({'三项打分':'闲置没处卖：熟悉4＋普遍3＋可动手5＝12；摊位空：3＋3＋4＝10；不会卖：4＋3＋3＝10','选出的麻烦':'小区居民手里有闲置物品但没渠道出手','选择理由':'上个月市场我逛过，最熟门熟路'},'2026-11-23'),
+ '1-3':SD({'谁遇到了':'小区里有闲置物品的家庭','在什么场景':'每月一次的社区跳蚤市场前后','具体麻烦':'想卖嫌麻烦，东西越堆越多'},'2026-11-24'),
+ '1-4':SD({'我找到的人':'楼上阿姨、同学两家、我爸妈','他们的经历':'都有整箱再没动过的旧玩具和书','人数合计':'4户'},'2026-11-25')}};
+ var G={id:'demoG',name:'校车座位公平排座表',created:'2026-09-28',steps:{
+ '1-1':SD({'麻烦一':'抢座位天天吵架','麻烦二':'看不清黑板的孩子总坐后面','麻烦三':'老师每天花时间调解座位'},'2026-09-28'),
+ '1-2':SD({'三项打分':'排座吵架：熟悉5＋普遍4＋可动手5＝14；看不清黑板：3＋4＋3＝10；调解费时：3＋4＋4＝11','选出的麻烦':'座位分配不公开，天天有矛盾','选择理由':'我坐校车四年，各种争执都见过'},'2026-09-29'),
+ '1-3':SD({'谁遇到了':'坐校车的同学和跟车老师','在什么场景':'每天早晚各一次上下车','具体麻烦':'谁坐哪儿全凭先到先抢'},'2026-09-30'),
+ '1-4':SD({'我找到的人':'同车同学5人、跟车老师','他们的经历':'几乎每周因为座位吵一次','人数合计':'6人'},'2026-10-01'),
+ '1-5':SD({'我看到的证据':'记了一周，校车上发生3次座位争执','证据来源':'自己的乘车记录本','补充说明':'最凶的一次闹到老师当场调座'},'2026-10-02'),
+ '1-6':SD({'我的问题卡（一句话）':'坐校车的同学每天因座位先后发生争执，老师要花时间调解。','我最想先解决它的原因':'我记了一整周的争执，白纸黑字'},'2026-10-03'),
+ '2-1':SD({'访谈对象名单':'同车同学6人、跟车老师、司机师傅','选择他们的原因':'每天都经历座位矛盾'},'2026-10-04'),
+ '2-2':SD({'我准备的5个问题':'1.这周吵过几次座位？2.现在怎么定座位？3.你想坐哪儿、为什么？4.轮流坐过吗？结果？5.老师怎么调解的？'},'2026-10-05'),
+ '2-3':SD({'访谈对象':'跟车老师（放学路上8分钟）','我听到的原话':'「我一天要断好几起案子，有个规则能省一半心」','我的记录':'老师是最大痛点持有者'},'2026-10-06'),
+ '2-4':SD({'第二位要点':'同学A：想固定靠窗','第三位要点':'同学B：只要公平轮着来就行','相同的说法':'没人反对轮流，反对的是说不清的规则'},'2026-10-08'),
+ '2-5':SD({'共同痛点（原话）':'「不是非要那个座，是凭什么他总坐」','意外发现':'大家对规则透明的在意超过对具体座位'},'2026-10-09'),
+ '2-6':SD({'我的访谈结论':'值得做：矛盾来自规则不透明；适合我，我会做表格轮换。','对问题卡的新认识':'产品是规则，不是座位表'},'2026-10-10'),
+ '3-1':SD({'目标用户画像':'坐校车的中年级同学和跟车老师，先做我们这辆车','他们的典型场景':'每天放学排队上车前'},'2026-10-11'),
+ '3-2':SD({'帮他解决的核心问题':'座位分配不透明引发争执','带来的具体改变':'一张全班轮换表，每天谁坐哪儿提前公示'},'2026-10-12'),
+ '3-3':SD({'我的独特优势':'我坐校车四年，熟悉所有争执类型；老师支持试点','为什么值得用':'免费给全车试用两周，不用就撤'},'2026-10-13'),
+ '3-4':SD({'我的价值主张':'我帮坐校车的同学，用公开轮换表的办法，解决座位争执天天发生的问题'},'2026-10-14'),
+ '3-5':SD({'不用会怎样':'继续先到先抢，天天吵架','现有替代品':'老师口头调解','我的差别':'规则提前公示，不用每天现场断案'},'2026-10-15'),
+ '3-6':SD({'定稿的价值主张':'全班轮换、每周换一轮，表格贴在车厢门口，谁坐什么提前知道','讲给用户后的反馈':'老师听完说「比我说一百遍都管用」'},'2026-10-16'),
+ '4-1':SD({'第一版必须有的核心功能':'每周一轮的全班座位轮换表，提前公示到每个人'},'2026-10-17'),
+ '4-2':SD({'我砍掉了什么':'家长端查看、意见反馈箱、多车通用版','为什么可以晚点做':'先验证公示轮换能不能止住争吵'},'2026-10-18'),
+ '4-3':SD({'我做了什么':'手绘表格打印贴车厢，每天照表更新','用了什么工具':'打印店打印＋手写','花了多长时间':'一个晚上2小时'},'2026-10-19'),
+ '4-4':SD({'试用的人':'跟车老师','他做了什么':'照表点名入座，一周跑完一轮','卡在哪里':'头两天有人照旧抢座，加了座位号贴纸'},'2026-10-20'),
+ '4-5':SD({'他觉得好的':'「这周一起架都没吵」','他觉得别扭的':'换座那天要重新认座','他还希望有':'晕车的同学能不能固定座位'},'2026-10-21'),
+ '4-6':SD({'验证了什么':'两周争执从每周3次降到0','推翻了什么':'我以为大家想抢好座位，其实想抢的是确定性','下一版要改的':'给晕车的同学设固定区'},'2026-10-22'),
+ '5-1':SD({'材料与工具':'打印费每周3元、座位贴纸5元','时间投入':'每周维护1小时，按20元每小时折算','其他花费':'贴纸一次投入5元'},'2026-10-23'),
+ '5-2':SD({'单次成本合计':'每周约23元','计算过程':'3元打印＋5元贴纸摊销＋20元人工折算×1小时'},'2026-10-24'),
+ '5-3':SD({'我的定价':'每车每月30元','定价理由':'比老师的调解时间便宜得多，司机师傅也愿意出'},'2026-10-25'),
+ '5-4':SD({'我交付什么':'每周一早上更新好的轮换表并公示','我不交付什么':'不调解座位以外的纠纷，不保证人人满意','交付时间':'每周一早8点前'},'2026-10-26'),
+ '5-5':SD({'问过的人':'跟车老师、司机师傅、两位家长','他们的反应':'「30元买一车清净，值」','是否调整':'不用调'},'2026-10-27'),
+ '5-6':SD({'最终定价':'每车每月30元','交付说明（一段话）':'每周一早8点前交付新一周轮换表并公示；晕车固定区除外；不处理座位以外的纠纷。'},'2026-10-28')}};
+ var H={id:'demoH',name:'宠物代遛周末班',created:'2026-10-05',steps:{
+ '1-1':SD({'麻烦一':'邻居出远门狗没人遛','麻烦二':'宠物店寄养贵还受罪','麻烦三':'主人周末加班，狗憋一天'},'2026-10-05'),
+ '1-2':SD({'三项打分':'周末没人遛狗：熟悉4＋普遍4＋可动手5＝13；寄养贵：3＋3＋3＝9；憋一天：4＋4＋4＝12','选出的麻烦':'小区狗主人加班或外出时狗整天没人遛','选择理由':'我每天晚上都遛自家狗，顺路就能做'},'2026-10-06'),
+ '1-3':SD({'谁遇到了':'小区里养中型犬的上班族家庭','在什么场景':'工作日晚8点后和周末白天','具体麻烦':'主人不在，狗一天出不了门'},'2026-10-07'),
+ '1-4':SD({'我找到的人':'小区里养狗的邻居4户','他们的经历':'都说过加班时狗没人管','人数合计':'4户'},'2026-10-08'),
+ '1-5':SD({'我看到的证据':'拍了邻居金毛周六整天趴阳台的照片','证据来源':'小区遛狗时拍的','补充说明':'它主人那天加班到晚上9点'},'2026-10-09'),
+ '1-6':SD({'我的问题卡（一句话）':'小区上班族狗主人加班或周末外出时，狗整天没人遛。','我最想先解决它的原因':'我天天遛狗有经验，顺手就能多做几单'},'2026-10-10'),
+ '2-1':SD({'访谈对象名单':'4户养狗邻居、物业保洁阿姨','选择他们的原因':'天天在小区碰见的养狗家庭'},'2026-10-11'),
+ '2-2':SD({'我准备的5个问题':'1.上周加班几次、狗怎么办？2.请人遛过吗、担心什么？3.寄养一次多少钱？4.你家狗什么脾气？5.遛完你希望知道什么？'},'2026-10-12'),
+ '2-3':SD({'访谈对象':'楼上张阿姨（电梯里聊6分钟）','我听到的原话':'「寄养一晚80，狗还受罪，能有人来遛一下我谢天谢地」','我的记录':'价格锚点是宠物店寄养'},'2026-10-13'),
+ '2-4':SD({'第二位要点':'李叔叔：怕生人牵不住','第三位要点':'王阿姨：想拍视频知道狗怎么样','相同的说法':'都要「知道狗过得怎么样」'},'2026-10-15'),
+ '2-5':SD({'共同痛点（原话）':'「不是不想花钱，是不放心随便找人」','意外发现':'信任比价格重要，视频比打折有用'},'2026-10-16'),
+ '2-6':SD({'我的访谈结论':'值得做：需求高频且付得起钱；适合我，我天天遛狗。','对问题卡的新认识':'先做熟人生意建立信任'},'2026-10-17'),
+ '3-1':SD({'目标用户画像':'小区里养中型犬的上班族家庭，先从认识的4户做起','他们的典型场景':'工作日晚间和周末白天'},'2026-10-18'),
+ '3-2':SD({'帮他解决的核心问题':'主人不在时狗整天没人遛、不放心','带来的具体改变':'每次遛完拍视频汇报，主人随时能看到狗的状态'},'2026-10-19'),
+ '3-3':SD({'我的独特优势':'我遛自家狗3年，认识小区一半的狗','为什么值得用':'先免费试一次，满意再付费'},'2026-10-20'),
+ '3-4':SD({'我的价值主张':'我帮小区养狗的上班族，用顺路代遛加视频汇报的办法，解决加班时狗没人遛、又不放心的问题'},'2026-10-21'),
+ '3-5':SD({'不用会怎样':'狗憋一天，或花80元送寄养','现有替代品':'宠物店寄养','我的差别':'15元一次，狗还待在自己家里'},'2026-10-22'),
+ '3-6':SD({'定稿的价值主张':'顺路代遛30分钟，遛完回传3条视频，单次15元','讲给用户后的反馈':'张阿姨说「视频一拍我就放心了」，视频这个点抓对了'},'2026-10-23'),
+ '4-1':SD({'第一版必须有的核心功能':'30分钟牵绳代遛＋3条视频汇报'},'2026-10-24'),
+ '4-2':SD({'我砍掉了什么':'喂食、洗澡、多犬同遛','为什么可以晚点做':'先验证「代遛＋汇报」这个核心'},'2026-10-25'),
+ '4-3':SD({'我做了什么':'做了服务卡和记录表，从邻居开始接单','用了什么工具':'手写记录表＋微信','花了多长时间':'一个周末3小时'},'2026-10-26'),
+ '4-4':SD({'试用的人':'张阿姨家的金毛','他做了什么':'我遛了30分钟，拍了3段视频','卡在哪里':'它一开始不跟我走，带了零食解决'},'2026-10-27'),
+ '4-5':SD({'他觉得好的':'「视频里它玩得挺开心」','他觉得别扭的':'下雨天怎么办没说清','他还希望有':'能不能顺便看看狗粮还剩多少'},'2026-10-28'),
+ '4-6':SD({'验证了什么':'4户里3户第二次主动来约','推翻了什么':'我以为最在意价格，其实最在意信任','下一版要改的':'加雨天取消规则'},'2026-10-29'),
+ '5-1':SD({'材料与工具':'牵绳零食自备、打印服务卡','时间投入':'每次约40分钟含路上，按20元每小时折约13元','其他花费':'打印服务卡5元'},'2026-10-30'),
+ '5-2':SD({'单次成本合计':'每次约15元','计算过程':'40分钟人工13元＋打印杂费摊2元'},'2026-10-31'),
+ '5-3':SD({'我的定价':'单次15元，月卡10次120元','定价理由':'比寄养便宜太多，月卡锁住常客'},'2026-11-01'),
+ '5-4':SD({'我交付什么':'按约定上门牵狗，遛30分钟，回传3条视频','我不交付什么':'不喂正餐、不洗澡、不接烈性犬','交付时间':'预约当天'},'2026-11-02'),
+ '5-5':SD({'问过的人':'4户邻居','他们的反应':'都说比寄养划算','是否调整':'加了月卡选项'},'2026-11-03'),
+ '5-6':SD({'最终定价':'单次15元、月卡10次120元','交付说明（一段话）':'上门牵狗代遛30分钟，遛完回传3条视频；不喂正餐不洗澡；烈性犬不接；雨天提前3小时取消不计费。'},'2026-11-04')}};
+ var I={id:'demoI',name:'同学手账定制',created:'2026-11-10',steps:{
+ '1-1':SD({'麻烦一':'文具店手账本贵','麻烦二':'同学想要独一无二的封面','麻烦三':'生日礼物不知道送什么'},'2026-11-10'),
+ '1-2':SD({'三项打分':'手账贵又雷同：熟悉5＋普遍3＋可动手4＝12；礼物没新意：4＋3＋4＝11；太贵：3＋4＋2＝9','选出的麻烦':'同学想要个性手账，但店里贵且千篇一律','选择理由':'我自己做手账两年，同学都来问过'},'2026-11-11'),
+ '1-3':SD({'谁遇到了':'爱记手账的四到六年级同学','在什么场景':'课间逛文具店和同学生日季','具体麻烦':'买不起好看的，自己又不会做'},'2026-11-12'),
+ '1-4':SD({'我找到的人':'同桌、小组3位同学','他们的经历':'都抱怨店里手账贵还都长得一样','人数合计':'4人'},'2026-11-13'),
+ '1-5':SD({'我看到的证据':'拍了文具店手账价签：普通本子35元起','证据来源':'学校旁文具店','补充说明':'同学看完价格就走了'},'2026-11-14'),
+ '1-6':SD({'我的问题卡（一句话）':'小学中高年级喜欢手账的同学，买不到便宜又个性的手账本。','我最想先解决它的原因':'我自己做的本子，同学都来问在哪买的'},'2026-11-15'),
+ '2-1':SD({'访谈对象名单':'同桌、小组3人、文具店老板','选择他们的原因':'同学是买家，老板懂行情'},'2026-11-16'),
+ '2-2':SD({'我准备的5个问题':'1.上次买手账花了多少钱？2.最在意封面还是内页？3.定做过吗？4.收过手账礼物吗？5.愿意为个性多付多少？'},'2026-11-17'),
+ '2-3':SD({'访谈对象':'同桌（课间5分钟）','我听到的原话':'「店里的都一样，我要有我名字的」','我的记录':'个性化是核心卖点'},'2026-11-18'),
+ '2-4':SD({'第二位要点':'小组同学：在意内页格子样式','第三位要点':'另一位：要能贴照片','相同的说法':'都想和别人的不一样'},'2026-11-19'),
+ '2-5':SD({'共同痛点（原话）':'「贵不要紧，就是要跟我有关」','意外发现':'送礼场景比自用更舍得花钱'},'2026-11-20')}};
+ var J={id:'demoJ',name:'雨天送伞到班服务',created:'2026-12-05',steps:{
+ '1-1':SD({'麻烦一':'下雨天一半同学忘带伞','麻烦二':'家长冒雨把伞送到校门口','麻烦三':'放学合伞挤在校门口'},'2026-12-05')}};
+ return {v:3,seed:true,isDemo:true,member:{active:true,until:'2027-11-30'},aiCredits:260,bindCode:'DEMO88',currentPid:'demoA',projects:[A,B,C,D,E,F,G,H,I,J],
+ mentorQs:[
+ {id:'mq1',kind:'mentor',pid:'demoB',proj:'错题复习清单',q1:'我在做错题复习清单，已经用表格做出按出现次数排序的清单',q2:'找了两位同学试用了一周',q3:'清单发给他们还是不看，怎么让他们真的用起来',day:'2026-12-03',at:'2026-12-03',reply:'清单再准，入口不对也白搭。别指望他们主动来，把它变成每天放学的固定动作：每天只有一次、只发当天的10道，发之前先说一句「这是你自己错的」。先试一周，看有多少人会照着看。',replyAt:'2026-12-04'},
+ {id:'mq2',kind:'mentor',pid:'demoA',proj:'口算拍照批改小助手',q1:'口算批改已经订阅了2个班',q2:'已经连续交付12天，家长反馈不错',q3:'有家长担心拍照泄题，我该怎么回应',day:'2026-12-05',at:'2026-12-05',reply:'泄题的担心来自「照片会被存下来」。把承诺写进交付说明：照片批完即删、群里只发统计不发原卷。再请班主任帮你背书一句，比你自己解释十遍都管用。',replyAt:'2026-12-06'},
+ {id:'mq3',kind:'mentor',pid:'demoC',proj:'真实素材作文训练',q1:'我在帮同学做真实素材作文训练',q2:'收集了自己和同学的周记问题',q3:'访谈时怎么问才能让同学说出真实的事',day:'2026-12-06',at:'2026-12-06',reply:'',replyAt:''},
+ {id:'mq4',kind:'mentor',pid:'demoH',proj:'宠物代遛周末班',q1:'宠物代遛已经服务了3户周单加1张月卡',q2:'每次遛完都拍3条视频发给家长',q3:'有个狗第一次不肯跟我走，怕下次还是这样',day:'2026-12-01',at:'2026-12-01',reply:'第一次见面狗认生很正常。让主人把它常用的牵绳和零食交给你，气味对了它就跟你走。也可以让主人在旁边站两分钟再走。千万别硬拽——硬拽一次，建立的信任就没了。',replyAt:'2026-12-01'},
+ {id:'mq5',kind:'mentor',pid:'demoG',proj:'校车座位公平排座表',q1:'排座表贴出去两周，争执从每周3次降到0',q2:'跟车老师全力配合',q3:'司机师傅想让别的车也用，我一个人做不过来怎么办',day:'2026-12-02',at:'2026-12-02',reply:'先别扩。把这一张表做成可以照抄的模板：轮换规则、晕车固定区、更新时间都写清楚。别的车自己拿着模板来找你，你再教，教一个算一个。主动找上门的才值得接。',replyAt:'2026-12-03'},
+ {id:'mq6',kind:'mentor',pid:'demoI',proj:'同学手账定制',q1:'我在做同学手账定制，已经做了两本样品',q2:'问了4位同学，都说要个性化',q3:'定价多少合适？店里卖35元起',day:'2026-11-29',at:'2026-11-29',reply:'先别定死。做三档让人挑：15元基础款、25元带名字款、40元礼盒款。问的人多但不买，说明档位没对上；三档摆出来，你马上知道大家想要哪个。',replyAt:'2026-11-30'},
+ {id:'mq7',kind:'mentor',pid:'demoD',proj:'校园旧书漂流角',q1:'旧书漂流角准备下周在班里试',q2:'登记表已经画好了',q3:'怎么让同学放心把书拿出来',day:'2026-11-27',at:'2026-11-27',reply:'先收你自己的23本当样板：书脊贴编号、登记谁的书第几号。别人看到书拿得回来才敢放。第一周只做「登记＋借还」，交换规则跑顺了再上。',replyAt:'2026-11-28'},
+ {id:'mq8',kind:'mentor',pid:'demoE',proj:'班级绿植照看服务',q1:'绿植提醒表在我们班试了两周',q2:'我们班绿植没再蔫过',q3:'隔壁班想要，但假期托管还没想好怎么办',day:'2026-11-26',at:'2026-11-26',reply:'假期托管别自己扛。做一张假期认领表：每个假期把绿植分给住得近的同学带回家，开学归还登记。你只管排班和登记，浇水的事分出去。',replyAt:'2026-11-26'},
+ {id:'mq9',kind:'mentor',pid:'demoC',proj:'真实素材作文训练',q1:'在帮同学攒真实作文素材',q2:'访谈了3位同学',q3:'同学总说想不出真事，怎么办',day:'2026-11-25',at:'2026-11-25',reply:'想不出是因为问得太抽象。别问「有什么事」，问具体的：上周谁借了你的橡皮没还？上次运动会你落在第几？小事就是素材。先陪他翻一遍手机相册，照片比脑子好使。',replyAt:'2026-11-25'},
+ {id:'mq10',kind:'mentor',pid:'demoF',proj:'周末跳蚤市场小摊',q1:'准备下月社区跳蚤市场摆摊',q2:'收集了4户邻居的闲置玩具',q3:'第一次摆摊怎么定价',day:'2026-12-04',at:'2026-12-04',reply:'全定成5元、10元、20元三档，贴上价签不议价。第一次摆摊练的是招呼客人和记账，不是利润。卖完记得数钱对账——这就是你第5关「成本定价」的现成素材。',replyAt:'2026-12-05'},
+ {id:'mq11',kind:'mentor',pid:'demoJ',proj:'雨天送伞到班服务',q1:'刚记下雨天送伞的麻烦',q2:'记录了上周三场雨的情况',q3:'怎么找到同样遇到这个麻烦的人',day:'2026-12-06',at:'2026-12-06',reply:'',replyAt:''}],
+ aiChats:{
+ demoA:[
+ {role:'q',text:'每班每周19元会不会定太低了，以后想涨怎么办？',at:'2026-12-02'},
+ {role:'a',text:'先别急着涨。你现在最缺的不是利润，是「续订率」的证据：这2个班到期后愿不愿意再订。如果12个家长里10个续订，你再谈涨到25元，手里就有数据；如果一半不续，说明要改的是交付，不是价格。低定价是你现在换证据的成本，不是亏。',at:'2026-12-02'},
+ {role:'q',text:'家长怕拍照泄题，我在交付说明里写了照片即删，够吗？',at:'2026-12-05'},
+ {role:'a',text:'写进说明只是第一步，担心的人未必看说明。三件事比文字有用：1.群里只发统计、不发原卷照片；2.请班主任当众说一句「照片批完即删」；3.把删除动作做给家长看一次，比如录个10秒的过程。承诺要被看见，才算数。',at:'2026-12-05'}],
+ demoB:[
+ {role:'q',text:'清单做出来了但同学不看，是不是我的筛选标准不对？',at:'2026-12-03'},
+ {role:'a',text:'标准大概率没错——访谈里他们说的是「想只看值得看的」，你的清单正是干这个的。问题多半出在触达：好东西放在那里等人来，等于没有。参照你第2关的发现，把「看清单」绑进一个他们已有的动作里，比如放学收作业的固定时刻，先看一周的打开情况再下结论。',at:'2026-12-03'}],
+ demoC:[
+ {role:'q',text:'同学说想不出真事，我怎么帮他们找到素材？',at:'2026-12-04'},
+ {role:'a',text:'别让他们凭空想，帮他们「翻东西」：手机相册、抽屉、错题本，都是素材库。翻到什么就问当时发生了什么，三句话就能挖出一件真事。你第2关学的方法——只问过去发生过的行为——用在这里正好。',at:'2026-12-04'}],
+ demoD:[
+ {role:'q',text:'登记表画好了，但怕同学嫌麻烦不愿意登记怎么办？',at:'2026-11-26'},
+ {role:'a',text:'把登记动作压到10秒以内：只填书号和名字，别的都不填。再给自己定个固定时间：每天课间在漂流角守5分钟，当面帮大家登记。麻烦的事由你来做，同学只剩「把书放上」一个动作。',at:'2026-11-26'}],
+ demoE:[
+ {role:'q',text:'隔壁班想要同款提醒表，我该收费还是免费？',at:'2026-11-18'},
+ {role:'a',text:'先免费。你现在最值钱的不是钱，是「两个班的对比证据」：我们班没蔫、隔壁班蔫了。有这张对比图，你后面无论谈什么都有底气。免费换证据，正好是你第3关学的反面检验。',at:'2026-11-18'}],
+ demoF:[
+ {role:'q',text:'邻居给的玩具好坏不一，卖不掉的怎么办？',at:'2026-12-04'},
+ {role:'a',text:'摆摊前先筛一遍：能修的修、太旧的淘汰，摊上只放拿得出手的。卖不掉的登记成「下一场候选」，别硬卖——第一次摆摊的目标是练招呼客人和记账，不是清库存。',at:'2026-12-04'}],
+ demoG:[
+ {role:'q',text:'别的车想要同款排座表，我一个人做不过来',at:'2026-12-01'},
+ {role:'a',text:'做一张空白模板，规则写在表头：每周一轮、晕车固定区、周一更新。谁要就发模板让他自己填，你只负责答疑。你第4关学过：能被别人照着用的东西，才算真正做出来了。',at:'2026-12-01'}],
+ demoH:[
+ {role:'q',text:'有狗主人问能不能顺便喂饭，我想接又怕出错',at:'2026-11-28'},
+ {role:'a',text:'喂饭出错的代价是狗的健康，别接。你可以答应「到粮余量拍照汇报」——汇报你来，喂食主人来。你第5关写过交付边界：说清不做什么，比说清做什么更能保住口碑。',at:'2026-11-28'}],
+ demoI:[
+ {role:'q',text:'有同学砍价，25元的本子想20元拿',at:'2026-11-22'},
+ {role:'a',text:'别直接降价，换东西：20元可以，但封面少一个定制元素。价格守住，理由也守住。每次让步都要换回点什么——你第6关会学到，被拒绝是数据，砍价也是数据。',at:'2026-11-22'}],
+ demoJ:[
+ {role:'q',text:'刚记了一条麻烦，怎么判断值不值得做下去？',at:'2026-12-06'},
+ {role:'a',text:'先别急着判断，把第1关走完：连续记三天、打分、找到3位有同样麻烦的人。值不值得，是证据说了算，不是感觉说了算。你现在的任务就是把剩下五步填满。',at:'2026-12-06'}]},
+ applications:[{id:'app1',platform:'微信小店',account:'baibai_demo',orderNo:'WX20261206368291',years:'1',day:'2026-12-06',status:'pending'}]};
+}
+function loadDemo(){if(!confirm('载入演示数据？当前所有记录会被替换。'))return;DB=demoDB();save();setTab('route');toast('演示数据已载入');}
+function clearAllData(){if(!confirm('清空当前内容，从空白开始？\n\n重新打开页面会恢复演示数据。'))return;DB=freshDB();localStorage.removeItem(KEY);setTab('route');toast('已清空，重新打开会恢复演示数据');}
+
+/* ================= 启动 ================= */
+document.querySelectorAll('#tabbar button').forEach(b=>b.addEventListener('click',()=>{parentOK=false;ADMIN=false;setTab(b.dataset.tab);}));
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+load();if(location.search.indexOf('demo=1')>-1){DB=demoDB();save();}render();
+</script>
+</body>
+</html>
