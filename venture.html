@@ -35,7 +35,9 @@ main{flex:1;padding:14px 16px 90px;overflow-y:auto}
 .greenbox .gold{color:var(--gold);font-weight:800}
 .mintbox{background:var(--mint);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--green);font-weight:600;line-height:1.5;margin-bottom:12px}
 .resultcard{background:#FBF3DF;border:1px solid #EAD9A6;border-radius:12px;padding:12px 14px;margin-top:10px}
-.rtag{font-size:12px;font-weight:700;color:#78591A;letter-spacing:.5px;margin-bottom:8px}
+.rtag{font-size:12px;font-weight:700;color:#78591A;letter-spacing:.5px}
+.rtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.rchain{margin-top:10px}
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ritem{background:#FFFDF6;border-radius:8px;padding:8px 10px}
 .rk{font-size:11px;color:#A08436;margin-bottom:2px}
@@ -254,12 +256,12 @@ function render(){updateHeader();const v=document.getElementById('view');if(TAB=
 function updateHeader(){const p=curProject();const n=p?doneCount(p):0;document.getElementById('pbar').style.width=(n/TOTAL_STEPS*100).toFixed(1)+'%';document.getElementById('ptext').textContent='实践路线 '+n+' / '+TOTAL_STEPS+' 步';document.getElementById('pgate').textContent=p?('当前第'+currentGate(p)+'关 '+GATES[currentGate(p)-1].name):'未选择项目';const c=document.getElementById('mchip');if(DB.member.active){c.textContent='会员至 '+DB.member.until;c.className='mchip';}else{c.textContent='试用模式';c.className='mchip no';}}
 
 /* ================= 路线页 ================= */
-function resultHTML(r){let h='<div class="resultcard"><div class="rtag">已收官 · 商业成果</div><div class="rgrid">'+
+function resultHTML(r,pid){let h='<div class="resultcard"><div class="rtop"><div class="rtag">已收官 · 商业成果</div><button class="btn small ghost" onclick="toggleResult(this)">展开详情</button></div><div class="rgrid">'+
  '<div class="ritem"><div class="rk">成果作品</div><div class="rv">'+esc(r.work)+'</div></div>'+
  '<div class="ritem"><div class="rk">累计收入</div><div class="rv num">'+r.income+'</div></div>'+
  '<div class="ritem"><div class="rk">服务规模</div><div class="rv">'+esc(r.users)+'</div></div>'+
  '<div class="ritem"><div class="rk">交付记录</div><div class="rv">'+esc(r.deliver)+'</div></div>'+
- '</div>';
+ '</div><div class="rdetail" style="display:none">';
  if(r.incomeDetail)h+='<div class="rinc"><b>钱是怎么赚到的</b>　'+esc(r.incomeDetail)+'</div>';
  if(r.milestones&&r.milestones.length){h+='<div class="rshead">这一路的关键节点</div>';
   r.milestones.forEach(function(m){h+='<div class="rline"><span class="rd">'+esc(m.d)+'</span><span class="rt">'+esc(m.t)+'</span></div>';});}
@@ -270,7 +272,11 @@ function resultHTML(r){let h='<div class="resultcard"><div class="rtag">已收�
  if(r.quotes&&r.quotes.length){h+='<div class="rshead">用户的话</div>';
   r.quotes.forEach(function(q){h+='<div class="rquote2">“'+esc(q.text)+'”<span class="rw">——'+esc(q.who)+'</span></div>';});}
  else if(r.quote)h+='<div class="rquote">“'+esc(r.quote)+'”——家长/用户的原话</div>';
+ h+='</div>';
+ if(pid)h+='<div class="rchain"><button class="btn small ghost" onclick="viewFullChain(\''+pid+'\')">查看完整链路：7 关 42 步的证据</button></div>';
  return h+'</div>';}
+function toggleResult(btn){const card=btn.closest('.resultcard');const d=card&&card.querySelector('.rdetail');if(!d)return;const open=d.style.display!=='none';d.style.display=open?'none':'block';btn.textContent=open?'展开详情':'收起详情';}
+function viewFullChain(pid){if(!pid)return;DB.currentPid=pid;save();setTab('route');document.querySelectorAll('.gatebody').forEach(function(b){b.style.display='block';});toast('已展开 7 关 42 步，点每一步可查看填写的证据');}
 function viewRoute(){const p=curProject();
  let head;
  if(!p){head='<div class="card"><div class="h2">还没有项目</div><div class="sub">先到「项目」页新建一个项目，再回到这里开始 7 关 42 步。</div><div style="height:10px"></div><button class="btn small" onclick="go(\'proj\')">去新建项目</button></div>';}
@@ -313,7 +319,7 @@ function closeModal(){document.getElementById('modal').classList.remove('open');
 function viewProj(){const lim=DB.member.active?MAX_PROJECTS:1;let rows='';
  const fin=DB.projects.filter(p=>p.result);const totInc=fin.reduce((s,p)=>{const m=String(p.result.income).replace(/[^0-9]/g,'');return s+(m?parseInt(m,10):0);},0);
  if(fin.length)rows+='<div class="resultcard" style="margin-bottom:12px"><div class="rtag">作品账本 · 8 个收官项目</div><div class="rgrid" style="grid-template-columns:1fr 1fr 1fr"><div class="ritem"><div class="rk">累计收入</div><div class="rv num">¥'+totInc.toLocaleString()+'</div></div><div class="ritem"><div class="rk">服务人数</div><div class="rv">300+ 名同学与家长</div></div><div class="ritem"><div class="rk">产出作品</div><div class="rv">'+fin.length+' 件可展示成果</div></div></div></div>';
- DB.projects.forEach(p=>{const n=doneCount(p);const done=!nextStep(p);rows+='<div class="card" style="padding:13px 14px"><div class="row"><span class="h2" style="flex:1">'+esc(p.name)+'</span>'+(p.id===DB.currentPid?'<span class="pill">当前项目</span>':'<button class="btn small ghost" onclick="switchProject(\''+p.id+'\')">切换</button>')+'</div><div class="sub">进度 '+n+' / '+TOTAL_STEPS+' 步'+(done?' · 已收官'+(p.result?' · 收入 '+p.result.income:''):(p.result?'':' · 当前第'+currentGate(p)+'关 '+GATES[currentGate(p)-1].name))+'</div><div class="row" style="margin-top:8px"><button class="btn small ghost" onclick="openProject(\''+p.id+'\')">打开路线</button><button class="btn small ghost" style="color:var(--red);border-color:var(--red)" onclick="delProject(\''+p.id+'\')">删除</button></div>'+(done&&p.result?resultHTML(p.result):'')+'</div>';});
+ DB.projects.forEach(p=>{const n=doneCount(p);const done=!nextStep(p);rows+='<div class="card" style="padding:13px 14px"><div class="row"><span class="h2" style="flex:1">'+esc(p.name)+'</span>'+(p.id===DB.currentPid?'<span class="pill">当前项目</span>':'<button class="btn small ghost" onclick="switchProject(\''+p.id+'\')">切换</button>')+'</div><div class="sub">进度 '+n+' / '+TOTAL_STEPS+' 步'+(done?' · 已收官'+(p.result?' · 收入 '+p.result.income:''):(p.result?'':' · 当前第'+currentGate(p)+'关 '+GATES[currentGate(p)-1].name))+'</div><div class="row" style="margin-top:8px"><button class="btn small ghost" onclick="openProject(\''+p.id+'\')">打开路线</button><button class="btn small ghost" style="color:var(--red);border-color:var(--red)" onclick="delProject(\''+p.id+'\')">删除</button></div>'+(done&&p.result?resultHTML(p.result,p.id):'')+'</div>';});
  if(!rows)rows='<div class="empty">还没有项目。从一个真实问题出发，把想法拿去试一试。</div>';
  return '<div class="sect">项目记录 · 一个项目一份记录，各自保存进度</div>'+rows+
  '<div class="card"><div class="h2">新建项目</div><div class="sub">最多同时管理 '+lim+' 个项目'+(DB.member.active?'':'（试用模式 1 个，开通会员 10 个）')+'。</div><div style="height:8px"></div><input id="np_name" placeholder="项目名，例如：校园错题打印服务" maxlength="20"><div style="height:8px"></div><button class="btn" onclick="createProject()">新建项目</button></div>';}
